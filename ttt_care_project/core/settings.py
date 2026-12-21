@@ -10,7 +10,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Security settings
+# --------------------------------------------------
+# SECURITY SETTINGS
+# --------------------------------------------------
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-development-only-change-this-key'
@@ -30,10 +33,7 @@ ALLOWED_HOSTS = [
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
-EXTRA_ALLOWED_HOSTS = os.environ.get(
-    'EXTRA_ALLOWED_HOSTS',
-    os.environ.get('ALLOWED_HOSTS', '')
-)
+EXTRA_ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '')
 
 if EXTRA_ALLOWED_HOSTS:
     ALLOWED_HOSTS.extend(
@@ -43,7 +43,10 @@ if EXTRA_ALLOWED_HOSTS:
     )
 
 
-# CSRF trusted origins
+# --------------------------------------------------
+# CSRF SETTINGS
+# --------------------------------------------------
+
 CSRF_TRUSTED_ORIGINS = []
 
 if RENDER_EXTERNAL_HOSTNAME:
@@ -52,7 +55,8 @@ if RENDER_EXTERNAL_HOSTNAME:
     )
 
 EXTRA_CSRF_ORIGINS = os.environ.get(
-    'EXTRA_CSRF_TRUSTED_ORIGINS', ''
+    'CSRF_TRUSTED_ORIGINS',
+    os.environ.get('EXTRA_CSRF_TRUSTED_ORIGINS', '')
 )
 
 if EXTRA_CSRF_ORIGINS:
@@ -62,8 +66,16 @@ if EXTRA_CSRF_ORIGINS:
         if origin.strip()
     )
 
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
 
-# Application definition
+
+# --------------------------------------------------
+# APPLICATION DEFINITION
+# --------------------------------------------------
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -71,11 +83,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
     'home',
 ]
 
 
-# Middleware
+# --------------------------------------------------
+# MIDDLEWARE
+# --------------------------------------------------
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
@@ -87,14 +103,26 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
+# --------------------------------------------------
+# URL CONFIGURATION
+# --------------------------------------------------
+
 ROOT_URLCONF = 'core.urls'
 
+WSGI_APPLICATION = 'core.wsgi.application'
 
-# Templates
+
+# --------------------------------------------------
+# TEMPLATES
+# --------------------------------------------------
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [
+            BASE_DIR / 'templates',
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -106,10 +134,11 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'core.wsgi.application'
 
+# --------------------------------------------------
+# DATABASE
+# --------------------------------------------------
 
-# Database
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -118,7 +147,10 @@ DATABASES = {
 }
 
 
-# Password validation
+# --------------------------------------------------
+# PASSWORD VALIDATION
+# --------------------------------------------------
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -135,7 +167,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Internationalization
+# --------------------------------------------------
+# INTERNATIONALIZATION
+# --------------------------------------------------
+
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'UTC'
@@ -145,36 +180,60 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static files
+# --------------------------------------------------
+# STATIC FILES
+# --------------------------------------------------
+
 STATIC_URL = '/static/'
 
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
-]
+] if (BASE_DIR / 'static').is_dir() else []
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STORAGES = {
-    "default": {
-        "BACKEND": "django.core.files.storage.FileSystemStorage",
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
-    "staticfiles": {
-        "BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage",
+    'staticfiles': {
+        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
     },
 }
 
 
-# Email configuration
+# --------------------------------------------------
+# MEDIA FILES
+# --------------------------------------------------
+
+MEDIA_URL = '/media/'
+
+MEDIA_ROOT = BASE_DIR / 'media'
+
+
+# --------------------------------------------------
+# EMAIL CONFIGURATION
+# --------------------------------------------------
+
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+
 EMAIL_HOST = 'smtp.gmail.com'
+
 EMAIL_PORT = 587
+
 EMAIL_USE_TLS = True
 
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER', '')
+
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
 
+DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
 
-# Stripe configuration
+
+# --------------------------------------------------
+# STRIPE CONFIGURATION
+# --------------------------------------------------
+
 STRIPE_PUBLISHABLE_KEY = os.environ.get(
     'STRIPE_PUBLISHABLE_KEY',
     'your_publishable_key_here'
@@ -186,5 +245,8 @@ STRIPE_SECRET_KEY = os.environ.get(
 )
 
 
-# Default primary key field type
+# --------------------------------------------------
+# DEFAULT PRIMARY KEY
+# --------------------------------------------------
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
