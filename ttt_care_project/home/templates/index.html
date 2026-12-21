@@ -1,22 +1,52 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-     <!-- Google Site Verification -->
-    <meta name="google-site-verification" content="RrZ8MdoRd1DeO3C6_BFlZGLng8WAo1OWR7Q6TBoVUYE" />
+
+    <!-- GOOGLE SITE VERIFICATION -->
+    <meta name="google-site-verification" content="RrZ8MdoRd1DeO3C6_BFlZGLng8WAo1OWR7Q6TBoVUYE">
+    <meta name="google-site-verification" content="9WRWx-46DZfY16y6oukwQgD-SX1P0EtCKAR8AGFYrjg">
+
+    <!-- GOOGLE SEO & INDEXING -->
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="author" content="TTT CARE Australia">
+    <meta name="description" content="TTT CARE Australia provides professional elderly care, aged care, skilled nursing, disability support, NDIS, dementia care, post-surgery recovery and compassionate healthcare services.">
+    <meta name="keywords" content="TTT CARE, TTT CARE Australia, Elderly Care Australia, Aged Care, Nursing Care, NDIS Support, Disability Support, Dementia Care, Healthcare Australia, Home Care Services">
+
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://ttt-care-python-3-apno.onrender.com/">
+
+    <!-- OPEN GRAPH SEO -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TTT CARE | Global Elderly & Clinical Health Services">
+    <meta property="og:description" content="Professional elderly care, clinical nursing and compassionate healthcare services across Australia.">
+    <meta property="og:url" content="https://ttt-care-python-3-apno.onrender.com/">
+    <meta property="og:site_name" content="TTT CARE">
+
+    <!-- TWITTER SEO -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="TTT CARE Australia">
+    <meta name="twitter:description" content="Professional elderly care and clinical healthcare services in Australia.">
+
     <title>TTT CARE | Global Elderly & Clinical Health Services</title>
-    <!-- FontAwesome Icons CDN -->
+
+    <!-- FONTAWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
+
+    <!-- GOOGLE FONTS -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- External CSS stylesheet -->
+
+    <!-- EXTERNAL CSS -->
     <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
+
 <body>
 
-    <!-- HEADER 1: Utility Bar -->
+    <!-- HEADER 1: UTILITY BAR -->
     <div class="header-top">
         <div class="header-top-left">
             <span><i class="fa-solid fa-location-dot"></i> Melbourne, Victoria (VIC), Australia</span>
@@ -24,19 +54,22 @@
             <span><i class="fa-solid fa-phone"></i> <a href="tel:+61415775163">+61 415 775 163</a></span>
             <span><i class="fa-solid fa-envelope"></i> <a href="mailto:support@tttcare.com">support@tttcare.com</a></span>
         </div>
+
         <div class="header-top-right">
             <span><i class="fa-solid fa-clock"></i> 24/7 Global Support</span>
+
             <div class="social-icons">
-                <a href="https://facebook.com" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://instagram.com" target="_blank" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://youtube.com" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://linkedin.com" target="_blank" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
             </div>
         </div>
     </div>
 
-    <!-- HEADER 2: Main Navigation Bar -->
+    <!-- HEADER 2: MAIN NAVIGATION -->
     <header class="header-main">
+
         <div class="logo-container">
             <a href="{% url 'home' %}">
                 <img src="{% static 'Logo/Logo.png' %}" alt="TTT CARE Logo" class="site-logo">
@@ -45,67 +78,89 @@
         </div>
 
         <div style="display: flex; align-items: center; gap: 12px;">
-            <button class="theme-toggle" id="theme-btn" title="Toggle Theme"><i class="fa-solid fa-palette"></i></button>
+            <button class="theme-toggle" id="theme-btn" title="Toggle Theme">
+                <i class="fa-solid fa-palette"></i>
+            </button>
+
             <div class="menu-toggle" id="mobile-menu">
                 <i class="fa-solid fa-bars"></i>
             </div>
         </div>
 
         <ul class="nav-links" id="nav-links">
+
             <li><a href="{% url 'home' %}" class="active">Home</a></li>
             <li><a href="{% url 'about' %}">About Us</a></li>
             <li><a href="{% url 'our_mission' %}">Our Mission</a></li>
-            
+
             <!-- MEGA DROPDOWN: OUR SERVICES -->
             <li class="dropdown mega-dropdown" id="dropdown-services">
+
                 <button type="button" class="dropdown-btn">
                     Our Services <i class="fa-solid fa-chevron-down icon-arrow"></i>
                 </button>
+
                 <div class="dropdown-content mega-dropdown-menu">
                     <div class="mega-dropdown-grid">
+
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-user-nurse cat-icon"></i>
                                 <h4>Clinical & Nursing Care</h4>
                             </div>
+
                             <ul class="category-links">
                                 <li><a href="{% url 'aged_care' %}"><i class="fa-solid fa-hand-holding-medical"></i> Aged & Elderly Care</a></li>
                                 <li><a href="{% url 'skilled_nursing' %}"><i class="fa-solid fa-stethoscope"></i> Skilled Nursing Support</a></li>
-                                <li><a href="{% url 'post_surgery' %}"><i class="fa-solid fa-notes-medical"></i> Post-Surgery Recovery</a></li>                         </ul>
+                                <li><a href="{% url 'post_surgery' %}"><i class="fa-solid fa-notes-medical"></i> Post-Surgery Recovery</a></li>
+                            </ul>
                         </div>
+
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-wheelchair-move cat-icon"></i>
                                 <h4>Specialized Support</h4>
                             </div>
+
                             <ul class="category-links">
                                 <li><a href="{% url 'disability_support' %}"><i class="fa-solid fa-wheelchair"></i> Disability Support (NDIS)</a></li>
                                 <li><a href="{% url 'dementia_care' %}"><i class="fa-solid fa-brain"></i> Dementia & Memory Care</a></li>
                                 <li><a href="{% url 'hospital_companion' %}"><i class="fa-solid fa-hospital-user"></i> Hospital Companion</a></li>
                             </ul>
                         </div>
+
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-hands-holding-child cat-icon"></i>
                                 <h4>Community & Emergency</h4>
                             </div>
+
                             <ul class="category-links">
                                 <li><a href="{% url 'in_home_community_care' %}"><i class="fa-solid fa-house-chimney-medical"></i> In-Home Community Care</a></li>
                                 <li><a href="{% url 'respite_care' %}"><i class="fa-solid fa-bed-pulse"></i> Respite Care for Families</a></li>
                                 <li><a href="{% url 'emergency_support' %}"><i class="fa-solid fa-truck-medical"></i> 24/7 Emergency Support</a></li>
                             </ul>
                         </div>
+
                     </div>
                 </div>
             </li>
 
             <li><a href="{% url 'care_plans' %}">Care Plans</a></li>
-            <li><a href="{% url 'news' %}" class="btn-news"><i class="fa-solid fa-newspaper"></i> News & Updates</a></li>
-            
+
+            <li>
+                <a href="{% url 'news' %}" class="btn-news">
+                    <i class="fa-solid fa-newspaper"></i> News & Updates
+                </a>
+            </li>
+
+            <!-- MORE DROPDOWN -->
             <li class="dropdown" id="dropdown-more">
+
                 <button type="button" class="dropdown-btn">
                     More <i class="fa-solid fa-chevron-down icon-arrow"></i>
                 </button>
+
                 <ul class="dropdown-content simple-dropdown">
                     <li><a href="{% url 'success_stories' %}"><i class="fa-solid fa-award"></i> Success Stories</a></li>
                     <li><a href="#"><i class="fa-solid fa-newspaper"></i> Blog & Resources</a></li>
@@ -113,87 +168,161 @@
                 </ul>
             </li>
 
-            <li><a href="#" id="location-btn" class="btn-location-nav"><i class="fa-solid fa-location-crosshairs"></i> Location</a></li>
+            <li>
+                <a href="#" id="location-btn" class="btn-location-nav">
+                    <i class="fa-solid fa-location-crosshairs"></i> Location
+                </a>
+            </li>
 
+            <!-- AUTHENTICATION -->
             {% if request.user.is_authenticated %}
+
                 <li class="dropdown" id="dropdown-profile">
+
                     <button type="button" class="dropdown-btn btn-login-nav">
+
                         {% if request.user.userprofile.profile_picture %}
                             <img src="{{ request.user.userprofile.profile_picture.url }}" alt="Profile" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover;">
                         {% else %}
                             <i class="fa-solid fa-user-circle"></i>
                         {% endif %}
+
                         {{ request.user.username }}
+
                     </button>
+
                     <ul class="dropdown-content simple-dropdown">
-                        <li><a href="{% url 'edit_profile' %}"><i class="fa-solid fa-id-card"></i> My Profile</a></li>
+
+                        <li>
+                            <a href="{% url 'edit_profile' %}">
+                                <i class="fa-solid fa-id-card"></i> My Profile
+                            </a>
+                        </li>
+
                         <li>
                             <form action="{% url 'logout' %}" method="POST" style="margin: 0;">
                                 {% csrf_token %}
+
                                 <button type="submit" class="logout-btn">
                                     <i class="fa-solid fa-right-from-bracket"></i> Logout
                                 </button>
                             </form>
                         </li>
+
                     </ul>
                 </li>
+
             {% else %}
-                <li><a href="{% url 'login' %}" id="login-nav-btn" class="btn-login-nav"><i class="fa-solid fa-right-to-bracket"></i> Login</a></li>
-                <li><a href="{% url 'register' %}" id="register-btn" class="btn-register-nav"><i class="fa-solid fa-user-plus"></i> Register</a></li>
+
+                <li>
+                    <a href="{% url 'login' %}" id="login-nav-btn" class="btn-login-nav">
+                        <i class="fa-solid fa-right-to-bracket"></i> Login
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'register' %}" id="register-btn" class="btn-register-nav">
+                        <i class="fa-solid fa-user-plus"></i> Register
+                    </a>
+                </li>
+
             {% endif %}
 
-            <li><a href="{% url 'contact' %}" class="btn-contact"><i class="fa-solid fa-headset"></i> Contact Us</a></li>
+            <li>
+                <a href="{% url 'contact' %}" class="btn-contact">
+                    <i class="fa-solid fa-headset"></i> Contact Us
+                </a>
+            </li>
+
         </ul>
     </header>
 
     {% block content %}
     {% endblock %}
 
-    <!-- Hero Section -->
+    <!-- HERO SECTION -->
     <section class="hero-section">
+
         <div class="hero-overlay"></div>
+
         <div class="hero-text">
             <span class="badge">US Clinical Grade Standards</span>
-            <h1>Professional Care & <span>Clinical Excellence</span> at Your Home</h1>
-            <p>Dedicated male caregiving and support services for elderly and sick individuals across Australia. Reliable, certified, and compassionate care tailored to your needs.</p>
+
+            <h1>
+                Professional Care & <span>Clinical Excellence</span> at Your Home
+            </h1>
+
+            <p>
+                Dedicated male caregiving and support services for elderly and sick individuals across Australia.
+                Reliable, certified, and compassionate care tailored to your needs.
+            </p>
         </div>
 
+        <!-- PACKAGES -->
         <div class="packages-container">
+
             <div class="package-card">
                 <h3>Quick Care Support</h3>
                 <div class="duration">⏱️ 24 Hours Service</div>
                 <div class="price">A$360</div>
-                <p>Includes all basic clinical assistance and caregiver charges (Tax included).</p>
-                <a href="{% url 'checkout' %}?package=Quick Care Support&amount=360" class="btn-plan">Book 24h Plan</a>
+
+                <p>
+                    Includes all basic clinical assistance and caregiver charges (Tax included).
+                </p>
+
+                <a href="{% url 'checkout' %}?package=Quick Care Support&amount=360" class="btn-plan">
+                    Book 24h Plan
+                </a>
             </div>
 
             <div class="package-card highlight">
+
                 <span class="save-tag">SAVE A$50</span>
+
                 <h3>Extended Support</h3>
                 <div class="duration">⏱️ 3 Days (72 Hours)</div>
                 <div class="price">A$950</div>
-                <p>Comprehensive daily monitoring and dedicated assistance (Tax included).</p>
-                <a href="{% url 'checkout' %}?package=Extended Support&amount=950" class="btn-plan">Book 3 Days Plan</a>
+
+                <p>
+                    Comprehensive daily monitoring and dedicated assistance (Tax included).
+                </p>
+
+                <a href="{% url 'checkout' %}?package=Extended Support&amount=950" class="btn-plan">
+                    Book 3 Days Plan
+                </a>
             </div>
 
             <div class="package-card">
+
                 <span class="save-tag">SAVE A$200</span>
+
                 <h3>Total Wellness Package</h3>
                 <div class="duration">⏱️ 7 Days (1 Week)</div>
                 <div class="price">A$2,100</div>
-                <p>Full-week premium caregiving with priority emergency response (Tax included).</p>
-                <a href="{% url 'checkout' %}?package=Total Wellness Package&amount=2100" class="btn-plan">Book 7 Days Plan</a>
+
+                <p>
+                    Full-week premium caregiving with priority emergency response (Tax included).
+                </p>
+
+                <a href="{% url 'checkout' %}?package=Total Wellness Package&amount=2100" class="btn-plan">
+                    Book 7 Days Plan
+                </a>
             </div>
+
         </div>
     </section>
 
+    <!-- HEADER JAVASCRIPT -->
     <script src="{% static 'header.js' %}"></script>
-     
+
     <!-- EXECUTIVE LEADERSHIP & FUTURE INNOVATION -->
     <section class="leadership-section">
+
         <div class="section-title">
             <span>TTT CARE</span>
+
             <h2>Executive Leadership & Future Innovation</h2>
+
             <p>
                 Meet the visionary leaders guiding TTT CARE toward a future where
                 compassionate healthcare and advanced Artificial Intelligence work
@@ -203,14 +332,20 @@
         </div>
 
         <div class="leadership-container">
+
             <!-- LEFT SIDE -->
             <div class="leaders-column">
-                <!-- Chairman -->
+
+                <!-- CHAIRMAN -->
                 <div class="leader-card">
-                    <img src="{% static 'LEADERSHIP/Tisan.png' %}" alt="Chairman & Strategic Advisor">
+
+                    <img src="{% static 'LEADERSHIP/Tisan.png' %}" alt="Chairman and Strategic Advisor">
+
                     <div class="leader-content">
+
                         <h3>Chairman & Strategic Advisor</h3>
                         <h4>Tisan Faroque</h4>
+
                         <p>
                             As Chairman & Strategic Advisor, he provides long-term
                             strategic direction, corporate governance, and visionary
@@ -218,15 +353,20 @@
                             trusted healthcare organization that combines compassion,
                             innovation, and modern technology to serve humanity.
                         </p>
+
                     </div>
                 </div>
 
-                <!-- President -->
+                <!-- PRESIDENT -->
                 <div class="leader-card">
-                    <img src="{% static 'LEADERSHIP/Hamim.png' %}" alt="President & Chief Operating Officer">
+
+                    <img src="{% static 'LEADERSHIP/Hamim.png' %}" alt="President and Chief Operating Officer">
+
                     <div class="leader-content">
+
                         <h3>President & Chief Operating Officer (COO)</h3>
                         <h4>Md Khayrul Basar Hamim</h4>
+
                         <p>
                             The President & COO oversees day-to-day operations,
                             healthcare service excellence, innovation, and community
@@ -234,58 +374,77 @@
                             organizational growth, he ensures every service reflects
                             the values of quality, trust, and patient-centered care.
                         </p>
+
                     </div>
                 </div>
+
             </div>
 
             <!-- RIGHT SIDE -->
             <div class="vision-column">
+
                 <img src="{% static 'LEADERSHIP/robote.jpeg' %}" alt="Future AI Healthcare Robot">
+
                 <div class="vision-content">
+
                     <span>Future Vision</span>
+
                     <h2>AI-Powered Healthcare Assistant</h2>
+
                     <p>
                         TTT CARE is committed to shaping the future of healthcare by
                         developing intelligent AI-assisted technologies that support
                         both patients and caregivers.
                     </p>
+
                     <p>
                         Our future healthcare assistant is envisioned to provide
                         medication reminders, sleep support, health monitoring,
                         wellness guidance, emergency alerts, and compassionate daily
                         assistance for elderly individuals, patients, and families.
                     </p>
+
                     <p>
                         By integrating Artificial Intelligence with human-centered
                         care, TTT CARE aims to make healthcare more accessible,
                         reliable, and supportive for communities around the world.
                     </p>
+
                 </div>
             </div>
+
         </div>
     </section>
 
     <!-- TTT CARE PROFESSIONAL FOOTER -->
     <footer class="footer">
+
         <div class="footer-container">
-            <!-- Company Info -->
+
+            <!-- COMPANY INFO -->
             <div class="footer-box">
+
                 <h2 class="logo">
                     TTT <span>CARE</span>
                 </h2>
+
                 <p>
-                    TTT CARE is an innovative healthcare organization 
-                    dedicated to compassionate care, advanced technology, 
+                    TTT CARE is an innovative healthcare organization
+                    dedicated to compassionate care, advanced technology,
                     and AI-powered healthcare solutions for a healthier future.
                 </p>
+
                 <p>
                     "Together We Care, Together We Build Healthier Lives."
                 </p>
+
             </div>
 
-            <!-- Quick Links -->
+            <!-- QUICK LINKS -->
             <div class="footer-box">
+
                 <h3>Quick Links</h3>
+
                 <ul>
                     <li><a href="{% url 'home' %}">Home</a></li>
                     <li><a href="{% url 'about' %}">About TTT CARE</a></li>
@@ -294,11 +453,14 @@
                     <li><a href="#">Leadership</a></li>
                     <li><a href="{% url 'contact' %}">Contact Us</a></li>
                 </ul>
+
             </div>
 
-            <!-- Services -->
+            <!-- SERVICES -->
             <div class="footer-box">
+
                 <h3>Our Services</h3>
+
                 <ul>
                     <li>Healthcare Support</li>
                     <li>Elderly Care</li>
@@ -306,23 +468,32 @@
                     <li>AI Healthcare Technology</li>
                     <li>Smart Patient Care</li>
                 </ul>
+
             </div>
 
-            <!-- Contact -->
+            <!-- CONTACT -->
             <div class="footer-box">
+
                 <h3>Contact Information</h3>
+
                 <p>🏢 23 Crossen Street, Echuca, VIC 3564, Australia</p>
                 <p>☎ +61 415 775 163</p>
                 <p>✉ info@tttcare.com.au</p>
                 <p>🌐 www.tttcare.com.au</p>
+
             </div>
+
         </div>
 
-        <!-- Bottom Footer -->
+        <!-- BOTTOM FOOTER -->
         <div class="footer-bottom">
+
             <p>© 2026 TTT CARE Australia. All Rights Reserved.</p>
+
             <p>Healthcare • Technology • Compassion • Innovation</p>
+
         </div>
+
     </footer>
 
 </body>
