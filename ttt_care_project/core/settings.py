@@ -1,4 +1,4 @@
-```python
+
 """
 Django settings for core project.
 Production-ready configuration for Render deployment.
@@ -18,7 +18,9 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 
-RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME', '')
+RENDER_EXTERNAL_HOSTNAME = os.environ.get(
+    'RENDER_EXTERNAL_HOSTNAME', ''
+)
 
 ALLOWED_HOSTS = [
     'localhost',
@@ -28,7 +30,6 @@ ALLOWED_HOSTS = [
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
-# Additional allowed hosts from environment variables
 EXTRA_ALLOWED_HOSTS = os.environ.get(
     'EXTRA_ALLOWED_HOSTS',
     os.environ.get('ALLOWED_HOSTS', '')
@@ -41,6 +42,7 @@ if EXTRA_ALLOWED_HOSTS:
         if host.strip()
     )
 
+
 # CSRF trusted origins
 CSRF_TRUSTED_ORIGINS = []
 
@@ -49,7 +51,9 @@ if RENDER_EXTERNAL_HOSTNAME:
         f'https://{RENDER_EXTERNAL_HOSTNAME}'
     )
 
-EXTRA_CSRF_ORIGINS = os.environ.get('EXTRA_CSRF_TRUSTED_ORIGINS', '')
+EXTRA_CSRF_ORIGINS = os.environ.get(
+    'EXTRA_CSRF_TRUSTED_ORIGINS', ''
+)
 
 if EXTRA_CSRF_ORIGINS:
     CSRF_TRUSTED_ORIGINS.extend(
@@ -70,6 +74,7 @@ INSTALLED_APPS = [
     'home',
 ]
 
+
 # Middleware
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -84,6 +89,8 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'core.urls'
 
+
+# Templates
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
@@ -147,7 +154,6 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-# WhiteNoise static files storage
 STORAGES = {
     "default": {
         "BACKEND": "django.core.files.storage.FileSystemStorage",
@@ -182,4 +188,3 @@ STRIPE_SECRET_KEY = os.environ.get(
 
 # Default primary key field type
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-```
