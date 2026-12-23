@@ -5,15 +5,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 1. Mobile Menu Toggle (Bars to Xmark icon switch & menu slide)
     if (mobileMenuBtn && navLinks) {
-        mobileMenuBtn.addEventListener("click", () => {
-            navLinks.classList.toggle("active");
+        mobileMenuBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = navLinks.classList.toggle("active");
+            mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+
             const icon = mobileMenuBtn.querySelector("i");
-            if (navLinks.classList.contains("active")) {
-                icon.classList.remove("fa-bars");
-                icon.classList.add("fa-xmark");
-            } else {
-                icon.classList.remove("fa-xmark");
-                icon.classList.add("fa-bars");
+            if (icon) {
+                icon.classList.toggle("fa-bars", !isOpen);
+                icon.classList.toggle("fa-xmark", isOpen);
             }
         });
     }
@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
         themeBtn.addEventListener("click", () => {
             const currentTheme = document.documentElement.getAttribute("data-theme");
             const newTheme = currentTheme === "dark" ? "light" : "dark";
-            
+
             document.documentElement.setAttribute("data-theme", newTheme);
             localStorage.setItem("theme", newTheme);
         });
@@ -34,15 +34,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 3. Mobile Mega Menu & Dropdown Accordion Handling
     const dropdownBtns = document.querySelectorAll(".dropdown-btn");
-    dropdownBtns.forEach(btn => {
+    dropdownBtns.forEach((btn) => {
         btn.addEventListener("click", (e) => {
-            // Mobile/Tablet view-e click korle dropdown open hobe
             if (window.innerWidth <= 991) {
                 e.preventDefault();
+                e.stopPropagation();
                 const parentDropdown = btn.closest(".dropdown");
-                
-                // Onno sob open dropdown bondho kore dibe
-                document.querySelectorAll(".dropdown").forEach(item => {
+                if (!parentDropdown) return;
+
+                document.querySelectorAll(".dropdown").forEach((item) => {
                     if (item !== parentDropdown) {
                         item.classList.remove("open");
                     }
@@ -51,5 +51,38 @@ document.addEventListener("DOMContentLoaded", () => {
                 parentDropdown.classList.toggle("open");
             }
         });
+    });
+
+    // 4. Close mobile menu when clicking outside
+    document.addEventListener("click", (e) => {
+        if (window.innerWidth <= 991 && navLinks && mobileMenuBtn) {
+            if (!navLinks.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                navLinks.classList.remove("active");
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+                const icon = mobileMenuBtn.querySelector("i");
+                if (icon) {
+                    icon.classList.remove("fa-xmark");
+                    icon.classList.add("fa-bars");
+                }
+            }
+        }
+    });
+
+    // 5. Reset mobile-only open states on desktop resize
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 991 && navLinks) {
+            navLinks.classList.remove("active");
+            document.querySelectorAll(".dropdown.open").forEach((item) => {
+                item.classList.remove("open");
+            });
+            if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute("aria-expanded", "false");
+                const icon = mobileMenuBtn.querySelector("i");
+                if (icon) {
+                    icon.classList.remove("fa-xmark");
+                    icon.classList.add("fa-bars");
+                }
+            }
+        }
     });
 });

@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -40,8 +39,8 @@
     <!-- GOOGLE FONTS -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- EXTERNAL CSS -->
-    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <!-- EXTERNAL CSS (cache-busted for Render/Django static) -->
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=20261224_fix">
 </head>
 
 <body>
@@ -49,20 +48,20 @@
     <!-- HEADER 1: UTILITY BAR -->
     <div class="header-top">
         <div class="header-top-left">
-            <span><i class="fa-solid fa-location-dot"></i> Melbourne, Victoria (VIC), Australia</span>
-            <span><i class="fa-solid fa-shield-halved"></i> International Caregiving & Clinical Standards</span>
-            <span><i class="fa-solid fa-phone"></i> <a href="tel:+61415775163">+61 415 775 163</a></span>
-            <span><i class="fa-solid fa-envelope"></i> <a href="connect@tttcare.info">connect@tttcare.info</a></span>
+            <span class="top-item"><i class="fa-solid fa-location-dot"></i> Melbourne, Victoria (VIC), Australia</span>
+            <span class="top-item"><i class="fa-solid fa-shield-halved"></i> International Caregiving &amp; Clinical Standards</span>
+            <span class="top-item"><i class="fa-solid fa-phone"></i> <a href="tel:+61415775163">+61 415 775 163</a></span>
+            <span class="top-item"><i class="fa-solid fa-envelope"></i> <a href="mailto:connect@tttcare.info">connect@tttcare.info</a></span>
         </div>
 
         <div class="header-top-right">
-            <span><i class="fa-solid fa-clock"></i> 24/7 Global Support</span>
+            <span class="top-item"><i class="fa-solid fa-clock"></i> 24/7 Global Support</span>
 
-            <div class="social-icons">
-                <a href="https://www.facebook.com/TTTCAREWORLD" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.linkedin.com/in/tisan-faroque-621505426/" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <div class="social-icons" aria-label="Social links">
+                <a href="https://www.facebook.com/TTTCAREWORLD" target="_blank" rel="noopener noreferrer" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.linkedin.com/in/tisan-faroque-621505426/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
             </div>
         </div>
     </div>
@@ -77,8 +76,8 @@
             </a>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 12px;">
-            <button class="theme-toggle" id="theme-btn" title="Toggle Theme">
+        <div class="header-actions">
+            <button type="button" class="theme-toggle" id="theme-btn" title="Toggle Theme">
                 <i class="fa-solid fa-palette"></i>
             </button>
 
@@ -182,7 +181,7 @@
                     <button type="button" class="dropdown-btn btn-login-nav">
 
                         {% if request.user.userprofile.profile_picture %}
-                            <img src="{{ request.user.userprofile.profile_picture.url }}" alt="Profile" style="width: 20px; height: 20px; border-radius: 50%; object-fit: cover;">
+                            <img src="{{ request.user.userprofile.profile_picture.url }}" alt="Profile" class="profile-avatar">
                         {% else %}
                             <i class="fa-solid fa-user-circle"></i>
                         {% endif %}
@@ -200,7 +199,7 @@
                         </li>
 
                         <li>
-                            <form action="{% url 'logout' %}" method="POST" style="margin: 0;">
+                            <form action="{% url 'logout' %}" method="POST" class="logout-form">
                                 {% csrf_token %}
 
                                 <button type="submit" class="logout-btn">
@@ -314,7 +313,7 @@
     </section>
 
     <!-- HEADER JAVASCRIPT -->
-    <script src="{% static 'header.js' %}"></script>
+    <script src="{% static 'header.js' %}?v=20261224_fix"></script>
 
     <!-- EXECUTIVE LEADERSHIP & FUTURE INNOVATION -->
     <section class="leadership-section">
@@ -496,6 +495,111 @@
         </div>
 
     </footer>
+
+    <style>
+      @media (max-width: 1024px) {
+        .header-top {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          height: auto !important;
+          overflow: visible !important;
+        }
+      }
+    </style>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const btn = document.getElementById("mobile-menu");
+      const ul = document.getElementById("nav-links");
+      if (!btn || !ul) return;
+
+      const header = ul.closest("header");
+
+      const resetFix = () => {
+        if (header) {
+          ["display", "flex-wrap", "align-items", "justify-content"].forEach((prop) => {
+            header.style.removeProperty(prop);
+          });
+        }
+
+        [
+          "display", "flex-direction", "align-items", "position", "width",
+          "left", "right", "order", "flex", "margin", "padding", "box-sizing"
+        ].forEach((prop) => {
+          ul.style.removeProperty(prop);
+        });
+
+        ul.querySelectorAll(":scope > li").forEach((li) => {
+          ["width", "margin", "padding"].forEach((prop) => li.style.removeProperty(prop));
+        });
+
+        ul.querySelectorAll(":scope > li > a, :scope > li > button").forEach((el) => {
+          [
+            "display", "align-items", "justify-content", "width",
+            "padding", "margin", "float", "margin-left", "text-align"
+          ].forEach((prop) => el.style.removeProperty(prop));
+        });
+      };
+
+      const fix = () => {
+        if (window.innerWidth > 991 || !ul.classList.contains("active")) {
+          resetFix();
+          return;
+        }
+
+        if (header) {
+          header.style.setProperty("display", "flex", "important");
+          header.style.setProperty("flex-wrap", "wrap", "important");
+          header.style.setProperty("align-items", "center", "important");
+          header.style.setProperty("justify-content", "space-between", "important");
+        }
+
+        ul.style.setProperty("display", "flex", "important");
+        ul.style.setProperty("flex-direction", "column", "important");
+        ul.style.setProperty("align-items", "stretch", "important");
+        ul.style.setProperty("position", "static", "important");
+        ul.style.setProperty("width", "100%", "important");
+        ul.style.setProperty("left", "0", "important");
+        ul.style.setProperty("right", "0", "important");
+        ul.style.setProperty("order", "99", "important");
+        ul.style.setProperty("flex", "1 0 100%", "important");
+        ul.style.setProperty("margin", "10px 0 0 0", "important");
+        ul.style.setProperty("padding", "8px 0", "important");
+        ul.style.setProperty("box-sizing", "border-box", "important");
+
+        ul.querySelectorAll(":scope > li").forEach((li) => {
+          li.style.setProperty("width", "100%", "important");
+          li.style.setProperty("margin", "0", "important");
+          li.style.setProperty("padding", "0", "important");
+        });
+
+        ul.querySelectorAll(":scope > li > a, :scope > li > button").forEach((el) => {
+          el.style.setProperty("display", "flex", "important");
+          el.style.setProperty("align-items", "center", "important");
+          el.style.setProperty("justify-content", "flex-start", "important");
+          el.style.setProperty("width", "100%", "important");
+          el.style.setProperty("padding", "10px 12px", "important");
+          el.style.setProperty("margin", "0", "important");
+          el.style.setProperty("float", "none", "important");
+          el.style.setProperty("margin-left", "0", "important");
+          el.style.setProperty("text-align", "left", "important");
+        });
+      };
+
+      btn.addEventListener("click", () => setTimeout(fix, 0));
+
+      document.addEventListener("click", (e) => {
+        if (!ul.contains(e.target) && !btn.contains(e.target)) {
+          setTimeout(fix, 0);
+        }
+      });
+
+      window.addEventListener("resize", fix);
+    });
+    </script>
 
 </body>
 </html>
