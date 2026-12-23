@@ -1,3 +1,4 @@
+
 """
 Django settings for core project.
 Production-ready configuration for Render deployment.
@@ -68,17 +69,25 @@ if EXTRA_CSRF_ORIGINS:
         if origin and origin not in CSRF_TRUSTED_ORIGINS:
             CSRF_TRUSTED_ORIGINS.append(origin)
 
+
+# --------------------------------------------------
+# HTTPS / PRODUCTION SECURITY SETTINGS
+# --------------------------------------------------
+
 SECURE_PROXY_SSL_HEADER = (
     'HTTP_X_FORWARDED_PROTO',
     'https'
 )
 
-if not DEBUG:
-    SECURE_SSL_REDIRECT = os.environ.get(
-        'SECURE_SSL_REDIRECT', 'True'
-    ).lower() == 'true'
-    SESSION_COOKIE_SECURE = True
-    CSRF_COOKIE_SECURE = True
+# Enable HTTPS redirect only on Render
+SECURE_SSL_REDIRECT = (
+    bool(RENDER_EXTERNAL_HOSTNAME)
+    and os.environ.get('SECURE_SSL_REDIRECT', 'True').lower() == 'true'
+)
+
+# Secure cookies on Render production
+SESSION_COOKIE_SECURE = bool(RENDER_EXTERNAL_HOSTNAME)
+CSRF_COOKIE_SECURE = bool(RENDER_EXTERNAL_HOSTNAME)
 
 
 # --------------------------------------------------
