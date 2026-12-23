@@ -1,4 +1,3 @@
-
 """
 Django settings for core project.
 Production-ready configuration for Render deployment.
@@ -28,31 +27,35 @@ RENDER_EXTERNAL_HOSTNAME = os.environ.get(
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
+    'tttcare.online',
+    'www.tttcare.online',
 ]
 
-if RENDER_EXTERNAL_HOSTNAME:
+if RENDER_EXTERNAL_HOSTNAME and RENDER_EXTERNAL_HOSTNAME not in ALLOWED_HOSTS:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 EXTRA_ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '')
 
 if EXTRA_ALLOWED_HOSTS:
-    ALLOWED_HOSTS.extend(
-        host.strip()
-        for host in EXTRA_ALLOWED_HOSTS.split(',')
-        if host.strip()
-    )
+    for host in EXTRA_ALLOWED_HOSTS.split(','):
+        host = host.strip()
+        if host and host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(host)
 
 
 # --------------------------------------------------
 # CSRF SETTINGS
 # --------------------------------------------------
 
-CSRF_TRUSTED_ORIGINS = []
+CSRF_TRUSTED_ORIGINS = [
+    'https://tttcare.online',
+    'https://www.tttcare.online',
+]
 
 if RENDER_EXTERNAL_HOSTNAME:
-    CSRF_TRUSTED_ORIGINS.append(
-        f'https://{RENDER_EXTERNAL_HOSTNAME}'
-    )
+    render_origin = f'https://{RENDER_EXTERNAL_HOSTNAME}'
+    if render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(render_origin)
 
 EXTRA_CSRF_ORIGINS = os.environ.get(
     'CSRF_TRUSTED_ORIGINS',
@@ -60,16 +63,22 @@ EXTRA_CSRF_ORIGINS = os.environ.get(
 )
 
 if EXTRA_CSRF_ORIGINS:
-    CSRF_TRUSTED_ORIGINS.extend(
-        origin.strip()
-        for origin in EXTRA_CSRF_ORIGINS.split(',')
-        if origin.strip()
-    )
+    for origin in EXTRA_CSRF_ORIGINS.split(','):
+        origin = origin.strip()
+        if origin and origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(origin)
 
 SECURE_PROXY_SSL_HEADER = (
     'HTTP_X_FORWARDED_PROTO',
     'https'
 )
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = os.environ.get(
+        'SECURE_SSL_REDIRECT', 'True'
+    ).lower() == 'true'
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
 
 
 # --------------------------------------------------
