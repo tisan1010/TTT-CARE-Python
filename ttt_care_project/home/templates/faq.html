@@ -9,159 +9,593 @@
     <!-- FontAwesome & Google Fonts -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body style="background: #f8fafc; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0;">
 
-    <div class="faq-container" style="max-width: 1200px; margin: 40px auto; padding: 0 20px; width: 100%;">
-        
-        <!-- Page Header -->
-        <div class="brand-header" style="text-align: center; margin-bottom: 32px;">
-            <h1 style="font-size: clamp(22px, 4vw, 34px); font-weight: 700; color: #0f172a;">
-                Frequently Asked <span style="color: #2563eb;">Questions</span>
-            </h1>
-            <p style="color: #64748b; font-size: clamp(13px, 1.8vw, 16px); margin-top: 6px;">
-                Find answers to common questions about TTT CARE services, bookings, and support.
-            </p>
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+            background: #f8fafc;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0f172a;
+        }
+
+        .faq-container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 32px auto;
+            padding: 0 20px;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-header h1 {
+            margin: 0;
+            font-size: clamp(24px, 4vw, 36px);
+            font-weight: 700;
+            line-height: 1.2;
+            color: #0f172a;
+        }
+
+        .brand-header h1 span {
+            color: #2563eb;
+        }
+
+        .brand-header p {
+            margin: 8px auto 0;
+            max-width: 680px;
+            color: #64748b;
+            font-size: clamp(13.5px, 1.6vw, 16px);
+            line-height: 1.5;
+        }
+
+        .main-wrapper {
+            display: grid;
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            gap: 24px;
+            align-items: stretch;
+        }
+
+        .video-card,
+        .chat-card {
+            min-width: 0;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .video-card {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .card-header i {
+            font-size: 20px;
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 10px;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .card-header h2 {
+            font-size: clamp(16px, 1.6vw, 19px);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 14px;
+            overflow: hidden;
+            background: #0f172a;
+            aspect-ratio: 16 / 9;
+        }
+
+        .video-preview-link {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .video-preview-link img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            filter: brightness(0.72);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .video-preview-link:hover img {
+            transform: scale(1.03);
+            filter: brightness(0.58);
+        }
+
+        .video-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 16px;
+            text-align: center;
+            background: radial-gradient(circle, rgba(15, 23, 42, 0.25) 0%, rgba(15, 23, 42, 0.78) 100%);
+        }
+
+        .play-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #dc2626;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 12px 28px rgba(220, 38, 38, 0.45);
+            animation: pulsePlay 2.2s infinite;
+        }
+
+        @keyframes pulsePlay {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        .video-overlay-title {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .video-overlay-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.94);
+            color: #0f172a;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .video-actions {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .yt-external-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 14px;
+            border-radius: 10px;
+            background: #dc2626;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .yt-external-btn:hover {
+            background: #b91c1c;
+        }
+
+        .video-info {
+            margin: 14px 0 0;
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.55;
+        }
+
+        .video-info i {
+            margin-right: 6px;
+            color: #2563eb;
+        }
+
+        .chat-card {
+            display: flex;
+            flex-direction: column;
+            height: clamp(460px, 68dvh, 620px);
+            overflow: hidden;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #ffffff;
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .chat-header-info {
+            min-width: 0;
+        }
+
+        .chat-header-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .chat-header-info p {
+            font-size: 12px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 2px 0 0;
+        }
+
+        .online-dot {
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+
+        .chat-messages {
+            flex: 1;
+            min-height: 0;
+            padding: 18px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #f8fafc;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .message {
+            max-width: 85%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            white-space: pre-line;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: #ffffff;
+            color: #0f172a;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: #2563eb;
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        }
+
+        .chat-input-area {
+            padding: 14px 16px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            outline: none;
+            font-size: 16px;
+            background: #f8fafc;
+            color: #0f172a;
+        }
+
+        .chat-input-area input:focus {
+            border-color: #2563eb;
+            background: #ffffff;
+        }
+
+        .chat-input-area button {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 992px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .chat-card {
+                height: clamp(420px, 60dvh, 540px);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .faq-container {
+                margin: 18px auto;
+                padding: 0 12px;
+            }
+
+            .brand-header {
+                margin-bottom: 20px;
+            }
+
+            .video-card {
+                padding: 16px;
+                border-radius: 16px;
+            }
+
+            .chat-card {
+                border-radius: 16px;
+                height: clamp(400px, 66dvh, 520px);
+            }
+
+            .chat-header {
+                padding: 14px;
+            }
+
+            .avatar {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .chat-messages {
+                padding: 14px;
+                gap: 10px;
+            }
+
+            .message {
+                max-width: 90%;
+                font-size: 13.5px;
+            }
+
+            .chat-input-area {
+                padding: 10px 12px;
+            }
+
+            .chat-input-area button {
+                width: 42px;
+                height: 42px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="faq-container">
+        <div class="brand-header">
+            <h1>Frequently Asked <span>Questions</span></h1>
+            <p>Find answers to common questions about TTT CARE services, bookings, and support.</p>
         </div>
 
-        <!-- Main Grid Section (Video & AI Assistant) -->
-        <div class="main-wrapper" style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: stretch;">
-            
-            <!-- 1. Video Player Section -->
-            <div class="video-card" style="background: #ffffff; border-radius: 20px; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08); border: 1px solid #e2e8f0; display: flex; flex-direction: column; justify-content: space-between;">
+        <div class="main-wrapper">
+            <div class="video-card">
                 <div>
-                    <div class="card-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
-                        <i class="fa-solid fa-circle-play" style="font-size: 20px; color: #2563eb; background: #eff6ff; padding: 10px; border-radius: 12px;"></i>
-                        <h2 style="font-size: 18px; font-weight: 600; margin: 0;">Featured FAQ Video</h2>
+                    <div class="card-header">
+                        <i class="fa-solid fa-circle-play"></i>
+                        <h2>Featured FAQ Video</h2>
                     </div>
-                    <div class="video-wrapper" style="width: 100%; border-radius: 14px; overflow: hidden; background: #000; position: relative; aspect-ratio: 16 / 9;">
-                        <video controls preload="auto" style="width: 100%; height: 100%; display: block; object-fit: cover;">
-                            <source src="{% static 'video.mp4' %}" type="video/mp4">
-                            Your browser does not support the video tag.
-                        </video>
+                    <div class="video-wrapper" id="faqVideoBox">
+                        <a class="video-preview-link"
+                           href="https://www.youtube.com/watch?v=3GOgp_HX4JQ"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           aria-label="Watch Aidacare Training Video on YouTube">
+                            <img src="https://img.youtube.com/vi/3GOgp_HX4JQ/hqdefault.jpg"
+                                 alt="Aidacare Training Video - Manual Handling - Lie To Sit">
+                            <div class="video-overlay">
+                                <div class="play-badge">
+                                    <i class="fa-solid fa-play"></i>
+                                </div>
+                                <div class="video-overlay-title">Aidacare Training Video — Manual Handling</div>
+                                <div class="video-overlay-cta">
+                                    <i class="fa-brands fa-youtube"></i> Watch on YouTube
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="video-actions">
+                        <a class="yt-external-btn"
+                           href="https://www.youtube.com/watch?v=3GOgp_HX4JQ"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            <i class="fa-brands fa-youtube"></i> Open in YouTube
+                        </a>
+                        <button type="button"
+                                id="tryEmbedBtn"
+                                onclick="enableAutoplayEmbed()"
+                                style="border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;">
+                            <i class="fa-solid fa-rotate-right"></i> Autoplay Embed
+                        </button>
                     </div>
                 </div>
-                <p class="video-info" style="margin-top: 16px; font-size: 14px; color: #64748b; line-height: 1.5;">
-                    <i class="fa-solid fa-circle-info" style="margin-right: 5px;"></i>
+                <p class="video-info">
+                    <i class="fa-solid fa-circle-info"></i>
                     Watch this guide to understand more about our caregiving procedures and frequently asked clinical questions.
                 </p>
             </div>
 
-            <!-- 2. AI Assistant Section -->
-            <div class="chat-card" style="background: #ffffff; border-radius: 20px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08); border: 1px solid #e2e8f0; display: flex; flex-direction: column; height: 100%; min-height: 450px; max-height: 580px; overflow: hidden;">
-                <div class="chat-header" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; padding: 18px; display: flex; align-items: center; gap: 12px;">
-                    <div class="avatar" style="width: 42px; height: 42px; background: rgba(255, 255, 255, 0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;">
+            <div class="chat-card">
+                <div class="chat-header">
+                    <div class="avatar">
                         <i class="fa-solid fa-robot"></i>
                     </div>
                     <div class="chat-header-info">
-                        <h3 style="font-size: 16px; font-weight: 600; margin: 0;">TTT CARE AI Assistant</h3>
-                        <p style="font-size: 12px; opacity: 0.85; display: flex; align-items: center; gap: 5px; margin: 0;">
-                            <span class="online-dot" style="width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block;"></span> Active & ready to help
+                        <h3>TTT CARE AI Assistant</h3>
+                        <p>
+                            <span class="online-dot"></span> Active &amp; ready to help
                         </p>
                     </div>
                 </div>
 
-                <div class="chat-messages" id="chatMessages" style="flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f8fafc;">
-                    <div class="message ai" style="max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; background: #ffffff; color: #0f172a; border-bottom-left-radius: 4px; border: 1px solid #e2e8f0;">
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
                         Hello! 👋 Welcome to TTT CARE FAQ. How can I assist you today with our services or caregiver bookings?
                     </div>
                 </div>
 
-                <div class="chat-input-area" style="padding: 16px; background: #ffffff; border-top: 1px solid #e2e8f0; display: flex; align-items: center; gap: 8px;">
-                    <input type="text" id="userInput" placeholder="Ask a question..." onkeypress="handleKeyPress(event)" style="flex: 1; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 25px; outline: none; font-size: 14px; background: #f8fafc;">
-                    <button onclick="sendMessage()" style="background: #2563eb; color: white; border: none; width: 46px; height: 46px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3); flex-shrink: 0;"><i class="fa-solid fa-paper-plane"></i></button>
+                <div class="chat-input-area">
+                    <input type="text" id="userInput" placeholder="Ask a question..." onkeypress="handleKeyPress(event)">
+                    <button type="button" id="sendBtn" onclick="sendMessage()" aria-label="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
                 </div>
             </div>
-
         </div>
     </div>
 
-    <!-- JavaScript AI Engine -->
     <script>
-        const tttCareDatabase = [
-            {
-                keywords: ["hi", "hello", "hey", "greetings"],
-                answer: "Hello! How can I assist you with TTT CARE services today?"
-            },
-            {
-                keywords: ["what is", "about", "ttt care", "who"],
-                answer: "TTT CARE is committed to providing trusted healthcare, compassionate home assistance, emergency support, and community welfare services."
-            },
-            {
-                keywords: ["service", "offer", "provide", "care"],
-                answer: "We offer elderly care, home assistance, emergency support, disability care, and community welfare services."
-            },
-            {
-                keywords: ["book", "caregiver", "hire", "appointment"],
-                answer: "You can book a caregiver by visiting our website's booking section."
-            },
-            {
-                keywords: ["emergency", "urgent", "help", "24/7", "phone", "call"],
-                answer: "For immediate 24/7 emergency support, please call us at +61 415 775 163."
-            },
-            {
-                keywords: ["contact", "email", "location", "address"],
-                answer: "You can email us at support@tttcare.com or visit our office at Melbourne, Victoria (VIC), Australia."
+        const YOUTUBE_VIDEO_ID = "3GOgp_HX4JQ";
+
+        function enableAutoplayEmbed() {
+            const box = document.getElementById("faqVideoBox");
+            if (!box) return;
+            box.innerHTML = `
+                <iframe
+                    src="https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&rel=0"
+                    title="TTT CARE FAQ Video - Caregiving Guide"
+                    style="width:100%;height:100%;border:0;display:block;"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                </iframe>
+            `;
+        }
+
+        // Only attempt autoplay embed on HTTPS / deployed domains (avoids Error 153 on localhost)
+        document.addEventListener("DOMContentLoaded", () => {
+            const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost";
+            if (!isLocal && location.protocol === "https:") {
+                enableAutoplayEmbed();
             }
-        ];
+        });
 
         const chatMessages = document.getElementById("chatMessages");
         const userInput = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
 
-        function sendMessage() {
+        function getCookie(name) {
+            const value = `; ${document.cookie}`;
+            const parts = value.split(`; ${name}=`);
+            if (parts.length === 2) return parts.pop().split(";").shift();
+            return "";
+        }
+
+        async function sendMessage() {
             const text = userInput.value.trim();
             if (text === "") return;
 
             appendMessage(text, "user");
             userInput.value = "";
+            userInput.disabled = true;
+            sendBtn.disabled = true;
 
-            setTimeout(() => {
-                const response = findAnswer(text);
-                appendMessage(response, "ai");
-            }, 400);
+            const loadingMsg = appendMessage("Typing...", "ai");
+
+            try {
+                const csrftoken = getCookie("csrftoken");
+                const res = await fetch("/api/faq-chat/", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        ...(csrftoken ? { "X-CSRFToken": csrftoken } : {})
+                    },
+                    body: JSON.stringify({ message: text })
+                });
+
+                const data = await res.json();
+                loadingMsg.innerText = data.reply || "Sorry, I could not get a response.";
+            } catch (err) {
+                loadingMsg.innerText = "Connection error. Please try again or call +61 415 775 163.";
+            } finally {
+                userInput.disabled = false;
+                sendBtn.disabled = false;
+                userInput.focus();
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
         }
 
         function appendMessage(text, sender) {
             const messageElement = document.createElement("div");
-            
-            if (sender === 'user') {
-                messageElement.style.cssText = "max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; align-self: flex-end; background: #2563eb; color: white; border-bottom-right-radius: 4px; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); word-break: break-word;";
-            } else {
-                messageElement.style.cssText = "max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; align-self: flex-start; background: #ffffff; color: #0f172a; border-bottom-left-radius: 4px; border: 1px solid #e2e8f0; word-break: break-word;";
-            }
-
+            messageElement.className = sender === "user" ? "message user" : "message ai";
             messageElement.innerText = text;
             chatMessages.appendChild(messageElement);
             chatMessages.scrollTop = chatMessages.scrollHeight;
+            return messageElement;
         }
 
         function handleKeyPress(event) {
             if (event.key === "Enter") {
+                event.preventDefault();
                 sendMessage();
-            }
-        }
-
-        function findAnswer(input) {
-            const lower = input.toLowerCase();
-            let bestMatch = null;
-            let highestScore = 0;
-
-            tttCareDatabase.forEach(item => {
-                let score = 0;
-                item.keywords.forEach(kw => {
-                    if (lower.includes(kw)) score++;
-                });
-
-                if (score > highestScore) {
-                    highestScore = score;
-                    bestMatch = item.answer;
-                }
-            });
-
-            if (highestScore > 0 && bestMatch) {
-                return bestMatch;
-            } else {
-                return "Thank you for asking! For specific inquiries, feel free to ask about our care services, booking, or emergency support.";
             }
         }
     </script>
