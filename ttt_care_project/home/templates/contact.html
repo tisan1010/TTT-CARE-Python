@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us | TTT CARE</title>
-    <!-- FontAwesome CDN for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <style>
         * {
             margin: 0;
@@ -21,13 +19,12 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
             min-height: 100dvh;
             padding: 16px;
         }
 
         .contact-card {
-            background: rgba(30, 41, 59, 0.8);
+            background: rgba(30, 41, 59, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.1);
             width: 100%;
             max-width: 440px;
@@ -35,7 +32,6 @@
             padding: 32px 20px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
             text-align: center;
-            backdrop-filter: blur(10px);
         }
 
         .status-badge {
@@ -56,7 +52,6 @@
             font-size: 26px;
             font-weight: 700;
             margin-bottom: 10px;
-            line-height: 1.2;
         }
 
         .contact-card p {
@@ -72,7 +67,14 @@
             gap: 14px;
         }
 
+        .email-row {
+            display: flex;
+            gap: 8px;
+            align-items: stretch;
+        }
+
         .platform-item {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -82,14 +84,13 @@
             color: #ffffff;
             font-weight: 600;
             font-size: 15px;
-            transition: all 0.2s ease-in-out;
+            transition: transform 0.2s ease, filter 0.2s ease;
         }
 
-        .platform-item:hover, 
+        .platform-item:hover,
         .platform-item:active {
             transform: translateY(-2px);
-            filter: brightness(1.1);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            filter: brightness(1.08);
         }
 
         .platform-item span {
@@ -98,35 +99,39 @@
             gap: 10px;
         }
 
-        .platform-item i {
-            font-size: 18px;
-        }
-
         .whatsapp { background: #25D366; }
         .messenger { background: #0084FF; }
         .phone { background: #2b5c8f; }
         .email { background: #ea4335; }
 
-        @media (min-width: 640px) {
-            .contact-card {
-                padding: 40px 28px;
-                border-radius: 24px;
-            }
-            .contact-card h1 {
-                font-size: 28px;
-            }
-            .contact-card p {
-                font-size: 15px;
-            }
-            .platform-item {
-                padding: 16px 20px;
-                font-size: 16px;
-            }
+        .copy-btn {
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: #334155;
+            color: #f8fafc;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .email-meta {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #94a3b8;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .email-meta a {
+            color: #60a5fa;
+            text-decoration: none;
         }
     </style>
 </head>
 <body>
-
     <div class="contact-card">
         <div class="status-badge">
             <i class="fas fa-circle" style="font-size: 8px;"></i>
@@ -137,51 +142,67 @@
         <p>Choose your preferred channel below to connect with us instantly.</p>
 
         <div class="platform-list">
-            <!-- WhatsApp Button -->
-            <a href="https://wa.me/61415775163" target="_blank" class="platform-item whatsapp">
+            <a href="https://wa.me/61415775163" target="_blank" rel="noopener noreferrer" class="platform-item whatsapp">
                 <span><i class="fab fa-whatsapp"></i> WhatsApp</span>
                 <i class="fas fa-arrow-right"></i>
             </a>
 
-            <!-- Messenger Button -->
-            <a href="Https://m.me/TTTCAREWORLD" target="_blank" class="platform-item messenger">
+            <a href="https://m.me/TTTCAREWORLD" target="_blank" rel="noopener noreferrer" class="platform-item messenger">
                 <span><i class="fab fa-facebook-messenger"></i> Messenger</span>
                 <i class="fas fa-arrow-right"></i>
             </a>
 
-            <!-- Direct Phone Call -->
             <a href="tel:+61415775163" class="platform-item phone">
                 <span><i class="fas fa-phone-alt"></i> Direct Call</span>
                 <i class="fas fa-arrow-right"></i>
             </a>
 
-            <!-- Send Email -->
-<a id="gmailMobileBtn"
-   href="mailto:connect@tttcare.info?subject=TTT%20CARE%20Inquiry"
-   class="platform-item email">
-    <span><i class="fas fa-envelope"></i> Send Email</span>
-    <i class="fas fa-arrow-right"></i>
-</a>
+            <div class="email-row">
+                <a href="mailto:connect@tttcare.info?subject=TTT%20CARE%20Inquiry" class="platform-item email">
+                    <span><i class="fas fa-envelope"></i> Send Email</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <button type="button" class="copy-btn" id="copyEmailBtn">Copy</button>
+            </div>
+        </div>
 
-<script>
-  document.getElementById('gmailMobileBtn').addEventListener('click', function (e) {
-    const isAndroid = /Android/i.test(navigator.userAgent);
-    if (isAndroid) {
-      e.preventDefault();
-      const intentUrl =
-        'intent://co?to=connect@tttcare.info&subject=TTT%20CARE%20Inquiry#Intent;scheme=googlegmail;package=com.google.android.gm;end';
-      const fallbackMailto =
-        'mailto:connect@tttcare.info?subject=TTT%20CARE%20Inquiry';
-
-      window.location.href = intentUrl;
-      setTimeout(() => {
-        window.location.href = fallbackMailto;
-      }, 900);
-    }
-  });
-</script>
+        <div class="email-meta">
+            <span id="emailStatus">connect@tttcare.info</span>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect%40tttcare.info&su=TTT%20CARE%20Inquiry"
+               target="_blank" rel="noopener noreferrer">Open Gmail Web</a>
         </div>
     </div>
 
+    <script>
+        document.getElementById('copyEmailBtn').addEventListener('click', function () {
+            const email = 'connect@tttcare.info';
+            const status = document.getElementById('emailStatus');
+            const btn = this;
+
+            const done = () => {
+                btn.textContent = 'Copied!';
+                status.textContent = 'Copied: ' + email;
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                }, 1800);
+            };
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(email).then(done).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+
+            function fallbackCopy() {
+                const ta = document.createElement('textarea');
+                ta.value = email;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                done();
+            }
+        });
+    </script>
 </body>
 </html>
