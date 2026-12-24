@@ -1,4 +1,6 @@
 import json
+import os
+from pathlib import Path
 import random
 import stripe
 from django.conf import settings
@@ -8,10 +10,83 @@ from django.contrib.auth.models import User
 from django.core.mail import send_mail
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.csrf import csrf_exempt
+from google import genai
+from google.genai import types
 from .models import PaymentRecord, UserProfile
 
 # Stripe API Key সেটআপ
 stripe.api_key = settings.STRIPE_SECRET_KEY
+
+# লোকাল runserver-এ .env ফাইল লোড করার সেফ ফলব্যাক
+BASE_DIR = Path(__file__).resolve().parent.parent
+ENV_PATH = BASE_DIR / '.env'
+if ENV_PATH.exists():
+  for line in ENV_PATH.read_text(encoding='utf-8').splitlines():
+    line = line.strip()
+    if line and not line.startswith('#') and '=' in line:
+      key, value = line.split('=', 1)
+      os.environ.setdefault(
+          key.strip(), value.strip().strip('"').strip("'")
+      )
+
+TTT_CARE_SYSTEM_INSTRUCTION = """
+You are the helpful AI Assistant for TTT CARE (elderly and clinical home care in Australia; 23 Crossen Street, Echuca, VIC 3564).
+- For TTT CARE specifics: use www.tttcare.online, 24/7 phone +61 415 775 163, email connect@tttcare.info. Do not invent prices or policies.
+- For general care tips, laws, news, or real-world facts: use Google Search and give accurate, up-to-date answers.
+- Reply warmly in the user's language (English, Bengali, or Banglish).
+"""
+
+
+def _get_gemini_client() -> genai.Client:
+  api_key = (
+      os.environ.get('GEMINI_API_KEY')
+      or getattr(settings, 'GEMINI_API_KEY', '')
+      or ''
+  ).strip()
+  if not api_key:
+    raise RuntimeError('GEMINI_API_KEY is missing.')
+  return genai.Client(api_key=api_key)
+
+
+@csrf_exempt
+def faq_chat_api(request):
+  if request.method != 'POST':
+    return JsonResponse({'error': 'Only POST allowed'}, status=405)
+
+  try:
+    data = json.loads(request.body or '{}')
+    user_message = (data.get('message') or '').strip()
+    if not user_message:
+      return JsonResponse({'reply': 'Please type a question.'}, status=400)
+
+    client = _get_gemini_client()
+    try:
+      response = client.models.generate_content(
+          model='gemini-3.5-flash-lite',
+          contents=user_message,
+          config=types.GenerateContentConfig(
+              system_instruction=TTT_CARE_SYSTEM_INSTRUCTION,
+              tools=[{'google_search': {}}],
+              temperature=0.4,
+          ),
+      )
+    except Exception:
+      response = client.models.generate_content(
+          model='gemini-3.5-flash-lite',
+          contents=user_message,
+          config=types.GenerateContentConfig(
+              system_instruction=TTT_CARE_SYSTEM_INSTRUCTION,
+              temperature=0.4,
+          ),
+      )
+    return JsonResponse({'reply': response.text or 'No response generated.'})
+  except Exception as e:
+    print('GEMINI_ERROR:', repr(e))
+    return JsonResponse(
+        {'reply': f'Error: {type(e).__name__}: {e}'},
+        status=500,
+    )
 
 
 def home_view(request):
@@ -305,49 +380,64 @@ def process_payment(request):
 
 
 def about_view(request):
-    return render(request, 'about.html')
+  return render(request, 'about.html')
+
 
 def news_view(request):
-    return render(request, 'news.html')
+  return render(request, 'news.html')
+
 
 def contact_view(request):
-    return render(request, 'contact.html')
+  return render(request, 'contact.html')
+
 
 def success_stories_view(request):
-    return render(request, 'success_stories.html')
+  return render(request, 'success_stories.html')
+
 
 def faq_view(request):
-    return render(request, 'faq.html')
+  return render(request, 'faq.html')
+
 
 def care_plans_view(request):
-    return render(request, 'care_plans.html')
+  return render(request, 'care_plans.html')
+
 
 def our_mission_view(request):
-    return render(request, 'our_mission.html')
-  
+  return render(request, 'our_mission.html')
+
+
 def aged_care_view(request):
-    return render(request, 'aged_care.html')
-  
+  return render(request, 'aged_care.html')
+
+
 def skilled_nursing_view(request):
-    return render(request, 'skilled_nursing.html')
+  return render(request, 'skilled_nursing.html')
+
 
 def post_surgery_view(request):
-    return render(request, 'post_surgery.html')
+  return render(request, 'post_surgery.html')
+
 
 def disability_support_view(request):
-    return render(request, 'disability_support.html')
+  return render(request, 'disability_support.html')
+
 
 def dementia_care_view(request):
-    return render(request, 'dementia_care.html')
-  
+  return render(request, 'dementia_care.html')
+
+
 def hospital_companion_view(request):
-    return render(request, 'hospital_companion.html')
-  
+  return render(request, 'hospital_companion.html')
+
+
 def in_home_community_care_view(request):
-    return render(request, 'in_home_community_care.html')
-  
+  return render(request, 'in_home_community_care.html')
+
+
 def respite_care_view(request):
-    return render(request, 'respite_care.html')
-  
+  return render(request, 'respite_care.html')
+
+
 def emergency_support_view(request):
-    return render(request, 'emergency_support.html')
+  return render(request, 'emergency_support.html')

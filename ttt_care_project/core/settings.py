@@ -1,4 +1,3 @@
-
 """
 Django settings for core project.
 Production-ready configuration for Render deployment.
@@ -19,7 +18,10 @@ SECRET_KEY = os.environ.get(
     'django-insecure-development-only-change-this-key'
 )
 
-DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+_raw_debug = os.environ.get('DEBUG')
+if _raw_debug is None:
+    _raw_debug = os.environ.get('DJANGO_DEBUG', 'False')
+DEBUG = _raw_debug.strip().lower() in ('true', '1', 'yes', 'on')
 
 RENDER_EXTERNAL_HOSTNAME = os.environ.get(
     'RENDER_EXTERNAL_HOSTNAME', ''
@@ -215,7 +217,11 @@ STORAGES = {
         'BACKEND': 'django.core.files.storage.FileSystemStorage',
     },
     'staticfiles': {
-        'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage',
+        'BACKEND': (
+            'django.contrib.staticfiles.storage.StaticFilesStorage'
+            if DEBUG
+            else 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+        ),
     },
 }
 

@@ -193,6 +193,13 @@
             gap: 10px;
         }
 
+        .video-controls-group {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
         .yt-external-btn {
             display: inline-flex;
             align-items: center;
@@ -208,6 +215,93 @@
 
         .yt-external-btn:hover {
             background: #b91c1c;
+        }
+
+        .audio-toggle-btn,
+        .embed-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: #0f172a;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        .audio-toggle-btn.is-sound-on {
+            border-color: #2563eb;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        .volume-bar {
+            margin-top: 12px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .vol-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #0f172a;
+            white-space: nowrap;
+        }
+
+        .vol-step-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #0f172a;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            touch-action: manipulation;
+        }
+
+        .vol-step-btn:active {
+            transform: scale(0.96);
+        }
+
+        #volumeSlider {
+            flex: 1;
+            min-width: 80px;
+            accent-color: #2563eb;
+            cursor: pointer;
+            height: 24px;
+            touch-action: pan-x;
+        }
+
+        .vol-value {
+            min-width: 42px;
+            text-align: right;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #1d4ed8;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .audio-hint {
+            margin: 8px 0 0;
+            font-size: 12.5px;
+            color: #64748b;
+            line-height: 1.45;
         }
 
         .video-info {
@@ -390,6 +484,30 @@
                 border-radius: 16px;
             }
 
+            .video-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .video-controls-group {
+                width: 100%;
+            }
+
+            .audio-toggle-btn,
+            .embed-btn {
+                flex: 1;
+                justify-content: center;
+            }
+
+            .volume-bar {
+                gap: 8px;
+                padding: 10px;
+            }
+
+            .vol-label span {
+                display: none;
+            }
+
             .chat-card {
                 border-radius: 16px;
                 height: clamp(400px, 66dvh, 520px);
@@ -469,13 +587,62 @@
                            rel="noopener noreferrer">
                             <i class="fa-brands fa-youtube"></i> Open in YouTube
                         </a>
-                        <button type="button"
-                                id="tryEmbedBtn"
-                                onclick="enableAutoplayEmbed()"
-                                style="border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600;cursor:pointer;">
-                            <i class="fa-solid fa-rotate-right"></i> Autoplay Embed
-                        </button>
+
+                        <div class="video-controls-group">
+                            <button type="button"
+                                    id="audioToggleBtn"
+                                    class="audio-toggle-btn"
+                                    aria-pressed="false"
+                                    onclick="toggleAudioMode()">
+                                <i class="fa-solid fa-volume-xmark"></i>
+                                <span id="audioToggleLabel">Audio Off (Tap for Sound)</span>
+                            </button>
+
+                            <button type="button"
+                                    id="tryEmbedBtn"
+                                    class="embed-btn"
+                                    onclick="enableAutoplayEmbed()">
+                                <i class="fa-solid fa-rotate-right"></i> Autoplay Embed
+                            </button>
+                        </div>
                     </div>
+
+                    <div class="volume-bar" aria-label="Video volume controls">
+                        <button type="button"
+                                id="volDownBtn"
+                                class="vol-step-btn"
+                                aria-label="Decrease volume"
+                                onclick="stepVolume(-15)">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+
+                        <label for="volumeSlider" class="vol-label">
+                            <i class="fa-solid fa-volume-low"></i>
+                            <span>Volume</span>
+                        </label>
+
+                        <input type="range"
+                               id="volumeSlider"
+                               min="0"
+                               max="100"
+                               value="100"
+                               aria-label="Adjust video volume"
+                               oninput="setPlayerVolume(this.value)">
+
+                        <button type="button"
+                                id="volUpBtn"
+                                class="vol-step-btn"
+                                aria-label="Increase volume"
+                                onclick="stepVolume(15)">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+
+                        <span id="volumeValue" class="vol-value">100%</span>
+                    </div>
+
+                    <p class="audio-hint" id="audioHint">
+                        Mobile browsers hide YouTube’s inner unmute button—use <strong>Audio Off (Tap for Sound)</strong> or the volume bar below, or check your phone’s silent switch.
+                    </p>
                 </div>
                 <p class="video-info">
                     <i class="fa-solid fa-circle-info"></i>
@@ -514,28 +681,201 @@
 
     <script>
         const YOUTUBE_VIDEO_ID = "3GOgp_HX4JQ";
+        let ytPlayer = null;
+        let ytApiReady = false;
+        let isSoundEnabled = false;
+        let currentVolume = 100;
+        let pendingAction = null;
 
-        function enableAutoplayEmbed() {
-            const box = document.getElementById("faqVideoBox");
-            if (!box) return;
-            box.innerHTML = `
-                <iframe
-                    src="https://www.youtube-nocookie.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&rel=0"
-                    title="TTT CARE FAQ Video - Caregiving Guide"
-                    style="width:100%;height:100%;border:0;display:block;"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowfullscreen>
-                </iframe>
-            `;
+        function updateAudioButtonUI() {
+            const btn = document.getElementById("audioToggleBtn");
+            const hint = document.getElementById("audioHint");
+            if (!btn) return;
+
+            if (isSoundEnabled) {
+                btn.classList.add("is-sound-on");
+                btn.setAttribute("aria-pressed", "true");
+                btn.innerHTML = `<i class="fa-solid fa-volume-high"></i> <span>Audio On (Mute)</span>`;
+                if (hint) {
+                    hint.textContent = "Sound is ON. Use - / + or slider to adjust volume. On mobile, tap inside the video once if playback stays muted.";
+                }
+            } else {
+                btn.classList.remove("is-sound-on");
+                btn.setAttribute("aria-pressed", "false");
+                btn.innerHTML = `<i class="fa-solid fa-volume-xmark"></i> <span>Audio Off (Tap for Sound)</span>`;
+                if (hint) {
+                    hint.innerHTML = "Mobile browsers hide YouTube’s inner unmute button—use <strong>Audio Off (Tap for Sound)</strong> or the volume bar below, or check your phone’s silent switch.";
+                }
+            }
         }
 
-        // Only attempt autoplay embed on HTTPS / deployed domains (avoids Error 153 on localhost)
-        document.addEventListener("DOMContentLoaded", () => {
+        function syncVolumeUI(vol, muted) {
+            const slider = document.getElementById("volumeSlider");
+            const valueEl = document.getElementById("volumeValue");
+            const effectiveVol = muted ? 0 : Math.max(0, Math.min(100, Number(vol)));
+
+            if (slider) slider.value = String(effectiveVol);
+            if (valueEl) valueEl.textContent = `${effectiveVol}%`;
+        }
+
+        function loadYouTubeAPI() {
+            if (window.YT && window.YT.Player) {
+                ytApiReady = true;
+                return;
+            }
+            if (document.getElementById("yt-iframe-api")) return;
+
+            const tag = document.createElement("script");
+            tag.id = "yt-iframe-api";
+            tag.src = "https://www.youtube.com/iframe_api";
+            document.head.appendChild(tag);
+        }
+
+        window.onYouTubeIframeAPIReady = function () {
+            ytApiReady = true;
             const isLocal = location.hostname === "127.0.0.1" || location.hostname === "localhost";
             if (!isLocal && location.protocol === "https:") {
-                enableAutoplayEmbed();
+                initYTPlayer(true);
             }
+        };
+
+        function initYTPlayer(startMuted) {
+            const box = document.getElementById("faqVideoBox");
+            if (!box || !window.YT || !window.YT.Player) return;
+
+            box.innerHTML = `<div id="ytPlayerMount" style="width:100%;height:100%;"></div>`;
+
+            ytPlayer = new window.YT.Player("ytPlayerMount", {
+                videoId: YOUTUBE_VIDEO_ID,
+                playerVars: {
+                    autoplay: 1,
+                    mute: startMuted ? 1 : 0,
+                    playsinline: 1,
+                    rel: 0,
+                    enablejsapi: 1,
+                    origin: window.location.origin
+                },
+                events: {
+                    onReady: (event) => {
+                        event.target.setVolume(currentVolume);
+                        if (startMuted) {
+                            event.target.mute();
+                            event.target.playVideo();
+                            syncVolumeUI(currentVolume, true);
+                        } else {
+                            event.target.unMute();
+                            event.target.playVideo();
+                            syncVolumeUI(currentVolume, false);
+                        }
+
+                        if (pendingAction === "unmute") {
+                            pendingAction = null;
+                            isSoundEnabled = true;
+                            event.target.unMute();
+                            event.target.setVolume(currentVolume || 100);
+                            event.target.playVideo();
+                            updateAudioButtonUI();
+                            syncVolumeUI(currentVolume || 100, false);
+                        } else if (pendingAction === "mute") {
+                            pendingAction = null;
+                            isSoundEnabled = false;
+                            event.target.mute();
+                            updateAudioButtonUI();
+                            syncVolumeUI(currentVolume, true);
+                        }
+                    }
+                }
+            });
+        }
+
+        function toggleAudioMode() {
+            loadYouTubeAPI();
+
+            if (!ytPlayer || typeof ytPlayer.unMute !== "function") {
+                isSoundEnabled = true;
+                if (currentVolume === 0) currentVolume = 100;
+                pendingAction = "unmute";
+                updateAudioButtonUI();
+                syncVolumeUI(currentVolume, false);
+                if (ytApiReady) {
+                    initYTPlayer(false);
+                }
+                return;
+            }
+
+            if (!isSoundEnabled) {
+                isSoundEnabled = true;
+                if (currentVolume === 0) currentVolume = 100;
+                updateAudioButtonUI();
+                ytPlayer.unMute();
+                ytPlayer.setVolume(currentVolume);
+                ytPlayer.playVideo();
+                syncVolumeUI(currentVolume, false);
+            } else {
+                isSoundEnabled = false;
+                updateAudioButtonUI();
+                ytPlayer.mute();
+                syncVolumeUI(currentVolume, true);
+            }
+        }
+
+        function setPlayerVolume(vol) {
+            const targetVol = Math.max(0, Math.min(100, Number(vol)));
+            currentVolume = targetVol;
+
+            loadYouTubeAPI();
+
+            if (!ytPlayer || typeof ytPlayer.setVolume !== "function") {
+                isSoundEnabled = targetVol > 0;
+                pendingAction = targetVol > 0 ? "unmute" : "mute";
+                updateAudioButtonUI();
+                syncVolumeUI(targetVol, targetVol === 0);
+                if (ytApiReady) {
+                    initYTPlayer(targetVol === 0);
+                }
+                return;
+            }
+
+            if (targetVol === 0) {
+                isSoundEnabled = false;
+                ytPlayer.mute();
+            } else {
+                isSoundEnabled = true;
+                ytPlayer.unMute();
+                ytPlayer.setVolume(targetVol);
+                if (typeof ytPlayer.playVideo === "function") {
+                    ytPlayer.playVideo();
+                }
+            }
+
+            updateAudioButtonUI();
+            syncVolumeUI(targetVol, targetVol === 0);
+        }
+
+        function stepVolume(delta) {
+            const base = isSoundEnabled ? currentVolume : 0;
+            const nextVol = Math.max(0, Math.min(100, base + delta));
+            setPlayerVolume(nextVol);
+        }
+
+        function enableAutoplayEmbed() {
+            isSoundEnabled = false;
+            updateAudioButtonUI();
+            syncVolumeUI(currentVolume, true);
+            loadYouTubeAPI();
+
+            if (ytPlayer && typeof ytPlayer.mute === "function") {
+                ytPlayer.mute();
+                ytPlayer.playVideo();
+            } else if (ytApiReady) {
+                initYTPlayer(true);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            updateAudioButtonUI();
+            syncVolumeUI(currentVolume, true);
+            loadYouTubeAPI();
         });
 
         const chatMessages = document.getElementById("chatMessages");

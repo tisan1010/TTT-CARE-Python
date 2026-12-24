@@ -33,6 +33,7 @@ urlpatterns = [
     path('in-home-community-care/', views.in_home_community_care_view, name='in_home_community_care'),
     path('respite-care/', views.respite_care_view, name='respite_care'),
     path('emergency-support/', views.emergency_support_view, name='emergency_support'),
+    path('api/faq-chat/', views.faq_chat_api, name='faq_chat_api'),
 ]
 
 if settings.DEBUG:
