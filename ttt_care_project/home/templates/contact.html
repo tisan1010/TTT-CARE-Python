@@ -156,14 +156,30 @@
             </a>
 
             <!-- Send Email -->
-<a href="https://mail.google.com/mail/?view=cm&fs=1&to=connect%40tttcare.info&su=TTT%20CARE%20Inquiry"
-   target="_blank"
-   rel="noopener noreferrer"
+<a id="gmailMobileBtn"
+   href="mailto:connect@tttcare.info?subject=TTT%20CARE%20Inquiry"
    class="platform-item email">
     <span><i class="fas fa-envelope"></i> Send Email</span>
     <i class="fas fa-arrow-right"></i>
 </a>
-```
+
+<script>
+  document.getElementById('gmailMobileBtn').addEventListener('click', function (e) {
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    if (isAndroid) {
+      e.preventDefault();
+      const intentUrl =
+        'intent://co?to=connect@tttcare.info&subject=TTT%20CARE%20Inquiry#Intent;scheme=googlegmail;package=com.google.android.gm;end';
+      const fallbackMailto =
+        'mailto:connect@tttcare.info?subject=TTT%20CARE%20Inquiry';
+
+      window.location.href = intentUrl;
+      setTimeout(() => {
+        window.location.href = fallbackMailto;
+      }, 900);
+    }
+  });
+</script>
         </div>
     </div>
 
