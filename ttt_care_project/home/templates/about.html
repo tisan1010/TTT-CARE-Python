@@ -1,9 +1,115 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About Us - TTT CARE</title>
+
+  <!-- ==========================================
+       1. ADVANCED SEO SETTINGS
+       ========================================== -->
+
+  <title>About TTT CARE Australia | Our Mission, Vision & Healthcare Values</title>
+
+  <meta name="description" content="Discover TTT CARE Australia. Learn about our mission, vision and commitment to compassionate elderly care, disability support, clinical nursing and community healthcare.">
+
+  <meta name="keywords" content="About TTT CARE, TTT CARE Australia, elderly care Australia, aged care Victoria, disability support Australia, NDIS support, clinical nursing, compassionate healthcare, home care services, senior care, healthcare organization">
+
+  <meta name="author" content="TTT CARE Australia">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta name="googlebot" content="index, follow">
+
+  <meta name="language" content="English">
+  <meta name="theme-color" content="#0d9488">
+
+  <!-- Canonical URL -->
+  <link rel="canonical" href="https://tttcare.online/about/">
+
+  <!-- International SEO -->
+  <link rel="alternate" hreflang="en-au" href="https://tttcare.online/about/">
+  <link rel="alternate" hreflang="en" href="https://tttcare.online/about/">
+  <link rel="alternate" hreflang="x-default" href="https://tttcare.online/about/">
+
+  <!-- ==========================================
+       2. FAVICON & WEBSITE ICON
+       ========================================== -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'Logo/favicon.png' %}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{% static 'Logo/favicon.png' %}">
+  <link rel="icon" type="image/png" sizes="512x512" href="{% static 'Logo/favicon.png' %}">
+  <link rel="shortcut icon" type="image/png" href="{% static 'Logo/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'Logo/favicon.png' %}">
+
+  <!-- ==========================================
+       3. OPEN GRAPH SEO
+       ========================================== -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="TTT CARE">
+  <meta property="og:title" content="About TTT CARE Australia | Compassionate Healthcare">
+  <meta property="og:description" content="Explore TTT CARE's mission, vision and values. We are committed to compassionate elderly care, disability assistance and healthcare support.">
+  <meta property="og:url" content="https://tttcare.online/about/">
+  <meta property="og:image" content="https://tttcare.online/static/Logo/Logo.png">
+  <meta property="og:image:alt" content="TTT CARE Australia Healthcare Logo">
+  <meta property="og:locale" content="en_AU">
+
+  <!-- ==========================================
+       4. TWITTER / X SEO
+       ========================================== -->
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About TTT CARE Australia">
+  <meta name="twitter:description" content="Learn about TTT CARE's commitment to compassionate elderly care and professional healthcare support.">
+  <meta name="twitter:image" content="https://tttcare.online/static/Logo/Logo.png">
+
+  <!-- ==========================================
+       5. STRUCTURED DATA - ORGANIZATION
+       ========================================== -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TTT CARE",
+    "url": "https://tttcare.online/",
+    "logo": "https://tttcare.online/static/Logo/Logo.png",
+    "description": "TTT CARE is an Australia-focused healthcare organization committed to compassionate elderly care, disability support and healthcare services.",
+    "email": "connect@tttcare.info",
+    "telephone": "+61415775163",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "23 Crossen Street",
+      "addressLocality": "Echuca",
+      "addressRegion": "Victoria",
+      "postalCode": "3564",
+      "addressCountry": "AU"
+    }
+  }
+  </script>
+
+  <!-- ==========================================
+       6. STRUCTURED DATA - ABOUT PAGE
+       ========================================== -->
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About TTT CARE",
+    "url": "https://tttcare.online/about/",
+    "description": "Learn about TTT CARE's mission, vision, values and commitment to compassionate healthcare.",
+    "inLanguage": "en-AU",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "TTT CARE",
+      "url": "https://tttcare.online/"
+    }
+  }
+  </script>
+
   <style>
     /* ==========================================
         1. Global Styles & Variables
@@ -210,7 +316,7 @@
       transition: var(--transition);
     }
 
-    .about-page-wrapper .tab-btn.active, 
+    .about-page-wrapper .tab-btn.active,
     .about-page-wrapper .tab-btn:hover {
       background-color: var(--primary-color);
       color: #ffffff;
@@ -251,9 +357,11 @@
       .about-page-wrapper .about-grid {
         grid-template-columns: 1fr;
       }
+
       .about-page-wrapper .section-header h2 {
         font-size: 28px;
       }
+
       .about-page-wrapper .container {
         padding: 40px 15px;
       }
@@ -264,7 +372,7 @@
 
   <div class="about-page-wrapper">
     <section class="container">
-      
+
       <!-- Header -->
       <div class="section-header">
         <span class="badge">About TTT CARE</span>
@@ -278,7 +386,7 @@
           <h3>Dedicated to Elevating Healthcare & Support</h3>
           <p>At TTT CARE, we believe every individual deserves dignity, affection, and high-quality care. Based in Victoria, Australia, we specialize in personalized care plans for elderly people, individuals with disabilities, and vulnerable families.</p>
           <p>Our professional team works around the clock to deliver home healthcare, mobility assistance, and emergency care services with respect and empathy.</p>
-          
+
           <div class="stats-container">
             <div class="stat-box">
               <div class="stat-number">24/7</div>
@@ -292,7 +400,14 @@
         </div>
 
         <div class="about-image">
-          <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=800" alt="Caregiver assisting senior person" />
+          <img
+            src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&q=80&w=800"
+            alt="Caregiver assisting a senior person with compassionate elderly care"
+            loading="lazy"
+            decoding="async"
+            width="800"
+            height="420"
+          />
         </div>
       </div>
 

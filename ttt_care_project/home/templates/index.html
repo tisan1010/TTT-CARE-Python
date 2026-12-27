@@ -1,3 +1,4 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
@@ -9,48 +10,48 @@
     <meta name="google-site-verification" content="RrZ8MdoRd1DeO3C6_BFlZGLng8WAo1OWR7Q6TBoVUYE">
     <meta name="google-site-verification" content="9WRWx-46DZfY16y6oukwQgD-SX1P0EtCKAR8AGFYrjg">
 
-    <!-- GOOGLE SEO & INDEXING -->
-    <meta name="robots" content="index, follow">
-    <meta name="googlebot" content="index, follow">
-    <meta name="author" content="TTT CARE Australia">
+    <!-- SEO -->
+    <title>TTT CARE | Global Elderly &amp; Clinical Health Services</title>
     <meta name="description" content="TTT CARE Australia provides professional elderly care, aged care, skilled nursing, disability support, NDIS, dementia care, post-surgery recovery and compassionate healthcare services.">
     <meta name="keywords" content="TTT CARE, TTT CARE Australia, Elderly Care Australia, Aged Care, Nursing Care, NDIS Support, Disability Support, Dementia Care, Healthcare Australia, Home Care Services">
+    <meta name="author" content="TTT CARE Australia">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
 
     <!-- CANONICAL URL -->
-    
     <link rel="canonical" href="https://tttcare.online/">
 
-    <!-- OPEN GRAPH SEO -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="TTT CARE | Global Elderly & Clinical Health Services">
-    <meta property="og:description" content="Professional elderly care, clinical nursing and compassionate healthcare services across Australia.">
-    <meta property="og:url" content="https://ttt-care-python-3-apno.onrender.com/">
-    <meta property="og:site_name" content="TTT CARE">
+    <!-- FAVICON -->
+    <link rel="icon" type="image/png" sizes="512x512" href="{% static 'Logo/favicon.png' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'Logo/favicon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'Logo/favicon.png' %}">
 
-    <!-- TWITTER SEO -->
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="TTT CARE | Global Elderly &amp; Clinical Health Services">
+    <meta property="og:description" content="Professional elderly care, clinical nursing and compassionate healthcare services across Australia.">
+    <meta property="og:url" content="https://tttcare.online/">
+    <meta property="og:site_name" content="TTT CARE">
+    <meta property="og:image" content="https://tttcare.online{% static 'Logo/Logo.png' %}">
+
+    <!-- TWITTER -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="TTT CARE Australia">
     <meta name="twitter:description" content="Professional elderly care and clinical healthcare services in Australia.">
+    <meta name="twitter:image" content="https://tttcare.online{% static 'Logo/Logo.png' %}">
 
-    <title>TTT CARE | Global Elderly & Clinical Health Services</title>
-    <!-- Google Favicon -->
-<link rel="icon" type="image/png"
-      href="{% static 'Logo/Logo.png' %}">
-
-<link rel="apple-touch-icon"
-      href="{% static 'Logo/Logo.png' %}">
-
-<!-- Google Organization Logo -->
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "TTT CARE",
-  "alternateName": "TTT CARE Australia",
-  "url": "https://tttcare.online/",
-  "logo": "https://tttcare.online{% static 'Logo/Logo.png' %}"
-}
-</script>
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "TTT CARE",
+      "url": "https://tttcare.online/",
+      "logo": "https://tttcare.online{% static 'Logo/Logo.png' %}",
+      "email": "connect@tttcare.info",
+      "telephone": "+61415775163"
+    }
+    </script>
 
     <!-- FONTAWESOME -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -58,8 +59,8 @@
     <!-- GOOGLE FONTS -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- EXTERNAL CSS (cache-busted for Render/Django static) -->
-    <link rel="stylesheet" href="{% static 'style.css' %}?v=20261224_fix">
+    <!-- EXTERNAL CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}?v=20261227">
 </head>
 
 <body>
@@ -124,11 +125,11 @@
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-user-nurse cat-icon"></i>
-                                <h4>Clinical & Nursing Care</h4>
+                                <h4>Clinical &amp; Nursing Care</h4>
                             </div>
 
                             <ul class="category-links">
-                                <li><a href="{% url 'aged_care' %}"><i class="fa-solid fa-hand-holding-medical"></i> Aged & Elderly Care</a></li>
+                                <li><a href="{% url 'aged_care' %}"><i class="fa-solid fa-hand-holding-medical"></i> Aged &amp; Elderly Care</a></li>
                                 <li><a href="{% url 'skilled_nursing' %}"><i class="fa-solid fa-stethoscope"></i> Skilled Nursing Support</a></li>
                                 <li><a href="{% url 'post_surgery' %}"><i class="fa-solid fa-notes-medical"></i> Post-Surgery Recovery</a></li>
                             </ul>
@@ -142,7 +143,7 @@
 
                             <ul class="category-links">
                                 <li><a href="{% url 'disability_support' %}"><i class="fa-solid fa-wheelchair"></i> Disability Support (NDIS)</a></li>
-                                <li><a href="{% url 'dementia_care' %}"><i class="fa-solid fa-brain"></i> Dementia & Memory Care</a></li>
+                                <li><a href="{% url 'dementia_care' %}"><i class="fa-solid fa-brain"></i> Dementia &amp; Memory Care</a></li>
                                 <li><a href="{% url 'hospital_companion' %}"><i class="fa-solid fa-hospital-user"></i> Hospital Companion</a></li>
                             </ul>
                         </div>
@@ -150,7 +151,7 @@
                         <div class="service-category">
                             <div class="category-header">
                                 <i class="fa-solid fa-hands-holding-child cat-icon"></i>
-                                <h4>Community & Emergency</h4>
+                                <h4>Community &amp; Emergency</h4>
                             </div>
 
                             <ul class="category-links">
@@ -168,7 +169,7 @@
 
             <li>
                 <a href="{% url 'news' %}" class="btn-news">
-                    <i class="fa-solid fa-newspaper"></i> News & Updates
+                    <i class="fa-solid fa-newspaper"></i> News &amp; Updates
                 </a>
             </li>
 
@@ -181,7 +182,7 @@
 
                 <ul class="dropdown-content simple-dropdown">
                     <li><a href="{% url 'success_stories' %}"><i class="fa-solid fa-award"></i> Success Stories</a></li>
-                    <li><a href="#"><i class="fa-solid fa-newspaper"></i> Blog & Resources</a></li>
+                    <li><a href="#"><i class="fa-solid fa-newspaper"></i> Blog &amp; Resources</a></li>
                     <li><a href="{% url 'faq' %}"><i class="fa-solid fa-circle-question"></i> FAQs</a></li>
                 </ul>
             </li>
@@ -267,13 +268,13 @@
             <span class="badge">US Clinical Grade Standards</span>
 
             <h1>
-                Professional Care & <span>Clinical Excellence</span> at Your Home
+                Professional Care &amp; <span>Clinical Excellence</span> at Your Home
             </h1>
 
             <p>
                 Dedicated caregiving and support services for men, women, and individuals of all ages across Australia.
 
-                  Reliable, certified, and compassionate care tailored to your needs.
+                Reliable, certified, and compassionate care tailored to your needs.
             </p>
         </div>
 
@@ -332,7 +333,7 @@
     </section>
 
     <!-- HEADER JAVASCRIPT -->
-    <script src="{% static 'header.js' %}?v=20261224_fix"></script>
+    <script src="{% static 'header.js' %}?v=20261227"></script>
 
     <!-- EXECUTIVE LEADERSHIP & FUTURE INNOVATION -->
     <section class="leadership-section">
@@ -340,7 +341,7 @@
         <div class="section-title">
             <span>TTT CARE</span>
 
-            <h2>Executive Leadership & Future Innovation</h2>
+            <h2>Executive Leadership &amp; Future Innovation</h2>
 
             <p>
                 Meet the visionary leaders guiding TTT CARE toward a future where
@@ -362,11 +363,11 @@
 
                     <div class="leader-content">
 
-                        <h3>Chairman & Strategic Advisor</h3>
+                        <h3>Chairman &amp; Strategic Advisor</h3>
                         <h4>Tisan Faroque</h4>
 
                         <p>
-                            As Chairman & Strategic Advisor, he provides long-term
+                            As Chairman &amp; Strategic Advisor, he provides long-term
                             strategic direction, corporate governance, and visionary
                             leadership for TTT CARE. His mission is to build a
                             trusted healthcare organization that combines compassion,
@@ -383,11 +384,11 @@
 
                     <div class="leader-content">
 
-                        <h3>President & Chief Operating Officer (COO)</h3>
+                        <h3>President &amp; Chief Operating Officer (COO)</h3>
                         <h4>Md Khayrul Basar Hamim</h4>
 
                         <p>
-                            The President & COO oversees day-to-day operations,
+                            The President &amp; COO oversees day-to-day operations,
                             healthcare service excellence, innovation, and community
                             development. By leading operational strategy and
                             organizational growth, he ensures every service reflects
@@ -497,7 +498,7 @@
 
                 <p>🏢 23 Crossen Street, Echuca, VIC 3564, Australia</p>
                 <p>☎ +61 415 775 163</p>
-                <p>✉  connect@tttcare.info</p>
+                <p>✉ connect@tttcare.info</p>
                 <p>🌐 www.tttcare.online</p>
 
             </div>
@@ -515,6 +516,7 @@
 
     </footer>
 
+    <!-- MOBILE HEADER RESPONSIVE FIX -->
     <style>
       @media (max-width: 1024px) {
         .header-top {
@@ -529,6 +531,7 @@
       }
     </style>
 
+    <!-- MOBILE NAVIGATION JAVASCRIPT -->
     <script>
     document.addEventListener("DOMContentLoaded", () => {
       const btn = document.getElementById("mobile-menu");

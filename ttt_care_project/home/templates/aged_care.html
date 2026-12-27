@@ -1,9 +1,110 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aged & Elderly Care - TTT CARE</title>
+
+    <!-- Primary SEO -->
+    <title>Aged & Elderly Care Australia | TTT CARE</title>
+
+    <meta name="description" content="TTT CARE provides compassionate aged and elderly care support in Australia. Explore personalized personal care, medication reminders, companionship and daily living assistance.">
+
+    <meta name="keywords" content="Aged Care Australia, Elderly Care Australia, Senior Care Victoria, Home Care Services Australia, Personal Care for Seniors, Elderly Support, Aged Care Echuca, TTT CARE, Senior Companionship, Daily Living Assistance">
+
+    <meta name="author" content="TTT CARE Australia">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="theme-color" content="#0f2c59">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://tttcare.online/aged-elderly-care/">
+
+    <!-- International SEO -->
+    <link rel="alternate" hreflang="en-au" href="https://tttcare.online/aged-elderly-care/">
+    <link rel="alternate" hreflang="en" href="https://tttcare.online/aged-elderly-care/">
+    <link rel="alternate" hreflang="x-default" href="https://tttcare.online/aged-elderly-care/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'Logo/favicon.png' %}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static 'Logo/favicon.png' %}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{% static 'Logo/favicon.png' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'Logo/favicon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'Logo/favicon.png' %}">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TTT CARE">
+    <meta property="og:title" content="Aged & Elderly Care Australia | TTT CARE">
+    <meta property="og:description" content="Compassionate elderly care, personal assistance, medication reminders and companionship from TTT CARE Australia.">
+    <meta property="og:url" content="https://tttcare.online/aged-elderly-care/">
+    <meta property="og:image" content="https://tttcare.online/static/Logo/Logo.png">
+    <meta property="og:image:alt" content="TTT CARE Australia healthcare logo">
+    <meta property="og:locale" content="en_AU">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Aged & Elderly Care Australia | TTT CARE">
+    <meta name="twitter:description" content="Discover compassionate aged care and elderly support services from TTT CARE in Australia.">
+    <meta name="twitter:image" content="https://tttcare.online/static/Logo/Logo.png">
+
+    <!-- Structured Data: Service -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Aged & Elderly Care Support",
+      "serviceType": "Aged Care and Elderly Support",
+      "description": "Personalized elderly care support including personal care, companionship, daily living assistance and medication reminders.",
+      "url": "https://tttcare.online/aged-elderly-care/",
+      "image": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80",
+      "provider": {
+        "@type": "Organization",
+        "name": "TTT CARE",
+        "url": "https://tttcare.online/",
+        "logo": "https://tttcare.online/static/Logo/Logo.png",
+        "email": "connect@tttcare.info",
+        "telephone": "+61415775163",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "23 Crossen Street",
+          "addressLocality": "Echuca",
+          "addressRegion": "Victoria",
+          "postalCode": "3564",
+          "addressCountry": "AU"
+        }
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Victoria, Australia"
+      }
+    }
+    </script>
+
+    <!-- Structured Data: Breadcrumb -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://tttcare.online/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Aged & Elderly Care",
+          "item": "https://tttcare.online/aged-elderly-care/"
+        }
+      ]
+    }
+    </script>
+
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
@@ -107,9 +208,11 @@
                 margin: 20px;
                 padding: 20px;
             }
+
             .image-container {
                 height: 250px;
             }
+
             .header-title h1 {
                 font-size: 28px;
             }
@@ -125,7 +228,14 @@
         </div>
 
         <div class="image-container">
-            <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80" alt="Professional Elderly Care and Assistance">
+            <img
+                src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=1200&q=80"
+                alt="Professional elderly caregiver providing compassionate care and assistance to a senior person in Australia"
+                width="1200"
+                height="420"
+                fetchpriority="high"
+                decoding="async"
+            >
         </div>
 
         <div class="content-body">
@@ -138,16 +248,18 @@
             </p>
 
             <h2>Key Services Included in Our Program</h2>
-            
+
             <div class="service-highlights">
                 <div class="highlight-card">
                     <h3>Personal Care & Hygiene</h3>
                     <p>Respectful assistance with bathing, grooming, dressing, and mobility management to maintain daily comfort.</p>
                 </div>
+
                 <div class="highlight-card">
                     <h3>Medication Management</h3>
                     <p>Timely reminders and supervision for taking prescribed medicines and managing health checkup schedules.</p>
                 </div>
+
                 <div class="highlight-card">
                     <h3>Companionship & Engagement</h3>
                     <p>Meaningful social interaction, engaging in favorite hobbies, reading, and light walking exercises together.</p>

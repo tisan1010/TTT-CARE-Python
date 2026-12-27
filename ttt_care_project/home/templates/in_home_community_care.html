@@ -1,10 +1,66 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>In-Home Community Care - TTT CARE</title>
+
+    <title>In-Home Community Care Services | TTT CARE Australia</title>
+
+    <!-- SEO META TAGS -->
+    <meta name="description" content="TTT CARE provides personalised in-home community care, daily living assistance, meal preparation and companionship to support independence at home in Australia.">
+    <meta name="keywords" content="In-Home Community Care, Home Care Australia, Elderly Home Care, Daily Living Assistance, Meal Preparation, Community Support, Companion Care, TTT CARE">
+    <meta name="author" content="TTT CARE">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="theme-color" content="#0d9488">
+
+    <!-- CANONICAL URL - Confirm your actual Django route -->
+    <link rel="canonical" href="https://tttcare.online/in-home-community-care/">
+    <link rel="alternate" hreflang="en-au" href="https://tttcare.online/in-home-community-care/">
+    <link rel="alternate" hreflang="en" href="https://tttcare.online/in-home-community-care/">
+    <link rel="alternate" hreflang="x-default" href="https://tttcare.online/in-home-community-care/">
+
+    <!-- FAVICON - SAME AS ABOUT US -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'Logo/favicon.png' %}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static 'Logo/favicon.png' %}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{% static 'Logo/favicon.png' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'Logo/favicon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'Logo/favicon.png' %}">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="In-Home Community Care Services | TTT CARE">
+    <meta property="og:description" content="Personalised in-home care, daily living assistance and companionship from TTT CARE.">
+    <meta property="og:url" content="https://tttcare.online/in-home-community-care/">
+    <meta property="og:site_name" content="TTT CARE">
+    <meta property="og:image" content="https://tttcare.online/static/Logo/Logo.png">
+
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="In-Home Community Care | TTT CARE">
+    <meta name="twitter:description" content="Supporting independence and comfort through personalised in-home community care.">
+    <meta name="twitter:image" content="https://tttcare.online/static/Logo/Logo.png">
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "In-Home Community Care",
+        "url": "https://tttcare.online/in-home-community-care/",
+        "description": "Personalised in-home community care and daily living support.",
+        "publisher": {
+            "@type": "Organization",
+            "name": "TTT CARE",
+            "url": "https://tttcare.online/",
+            "logo": "https://tttcare.online/static/Logo/Logo.png"
+        }
+    }
+    </script>
+
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
@@ -140,18 +196,18 @@
             </p>
 
             <h2>Key In-Home Support Services</h2>
-            
+
             <div class="service-highlights">
                 <div class="highlight-card">
                     <h3>Daily Living Assistance</h3>
                     <p>Help with personal grooming, bathing, mobility support, and daily household organization.</p>
                 </div>
                 <div class="highlight-card">
-                    <h3>Meal Prep & Nutrition</h3>
+                    <h3>Meal Prep &amp; Nutrition</h3>
                     <p>Preparing healthy, delicious, and balanced meals tailored to individual dietary needs and health conditions.</p>
                 </div>
                 <div class="highlight-card">
-                    <h3>Social Engagement & Companion</h3>
+                    <h3>Social Engagement &amp; Companion</h3>
                     <p>Meaningful conversations, recreational activities, and escorting to local community events or walks.</p>
                 </div>
             </div>

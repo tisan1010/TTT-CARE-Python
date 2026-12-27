@@ -1,9 +1,66 @@
+
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Skilled Nursing Support - TTT CARE</title>
+
+    <title>Skilled Nursing Support at Home | TTT CARE Australia</title>
+
+    <!-- SEO META TAGS -->
+    <meta name="description" content="Explore TTT CARE skilled nursing support, including wound care, health monitoring and prescribed medication assistance at home in Australia.">
+    <meta name="keywords" content="Skilled Nursing Support, Home Nursing Care, Registered Nurse Australia, Wound Care, Vital Signs Monitoring, Clinical Nursing, TTT CARE">
+    <meta name="author" content="TTT CARE">
+    <meta name="robots" content="index, follow">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="theme-color" content="#0d9488">
+
+    <!-- CANONICAL URL: Confirm this matches your Django route -->
+    <link rel="canonical" href="https://tttcare.online/skilled-nursing/">
+    <link rel="alternate" hreflang="en-au" href="https://tttcare.online/skilled-nursing/">
+    <link rel="alternate" hreflang="en" href="https://tttcare.online/skilled-nursing/">
+    <link rel="alternate" hreflang="x-default" href="https://tttcare.online/skilled-nursing/">
+
+    <!-- FAVICON - SAME AS ABOUT US -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'Logo/favicon.png' %}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{% static 'Logo/favicon.png' %}">
+    <link rel="icon" type="image/png" sizes="512x512" href="{% static 'Logo/favicon.png' %}">
+    <link rel="shortcut icon" type="image/png" href="{% static 'Logo/favicon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'Logo/favicon.png' %}">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Skilled Nursing Support | TTT CARE">
+    <meta property="og:description" content="Professional nursing support and personalised clinical care at home from TTT CARE.">
+    <meta property="og:url" content="https://tttcare.online/skilled-nursing/">
+    <meta property="og:site_name" content="TTT CARE">
+    <meta property="og:image" content="https://tttcare.online/static/Logo/Logo.png">
+
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Skilled Nursing Support | TTT CARE">
+    <meta name="twitter:description" content="Explore skilled nursing and personalised clinical support at home.">
+    <meta name="twitter:image" content="https://tttcare.online/static/Logo/Logo.png">
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Skilled Nursing Support",
+        "url": "https://tttcare.online/skilled-nursing/",
+        "description": "Skilled nursing support and personalised clinical care at home.",
+        "publisher": {
+            "@type": "Organization",
+            "name": "TTT CARE",
+            "url": "https://tttcare.online/",
+            "logo": "https://tttcare.online/static/Logo/Logo.png"
+        }
+    }
+    </script>
+
     <style>
         *, *::before, *::after {
             box-sizing: border-box;
@@ -138,18 +195,18 @@
             </p>
 
             <h2>Key Clinical Services Included</h2>
-            
+
             <div class="service-highlights">
                 <div class="highlight-card">
-                    <h3>Wound Care & Dressing</h3>
+                    <h3>Wound Care &amp; Dressing</h3>
                     <p>Professional cleaning, monitoring, and dressing of surgical or chronic wounds to prevent infection and promote healing.</p>
                 </div>
                 <div class="highlight-card">
-                    <h3>Vital Signs & Health Monitoring</h3>
+                    <h3>Vital Signs &amp; Health Monitoring</h3>
                     <p>Regular tracking of blood pressure, blood glucose levels, oxygen saturation, and overall clinical parameters.</p>
                 </div>
                 <div class="highlight-card">
-                    <h3>Medication & Injection Administration</h3>
+                    <h3>Medication &amp; Injection Administration</h3>
                     <p>Safe administration of intravenous (IV) therapies, prescribed injections, and complex pharmaceutical regimens.</p>
                 </div>
             </div>

@@ -1,110 +1,642 @@
+
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Future Care Plan</title>
+
+    <!-- PRIMARY SEO -->
+    <title>Future Care Plan | Health, Wellness & Life Planning | TTT CARE</title>
+
+    <meta name="description" content="Discover a comprehensive future care plan covering health and wellness, career development, financial security and personal growth. Build a healthier, happier and more balanced future with TTT CARE.">
+
+    <meta name="keywords" content="Future Care Plan, Personal Care Planning, Health and Wellness, Healthy Lifestyle, Career Development, Financial Security, Personal Growth, Mental Wellness, Life Planning, TTT CARE Australia">
+
+    <meta name="author" content="TTT CARE">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow">
+    <meta name="language" content="English">
+    <meta name="theme-color" content="#087f70">
+
+    <!-- CANONICAL URL -->
+    <link rel="canonical" href="https://tttcare.online/future-care-plan/">
+
+    <!-- INTERNATIONAL SEO -->
+    <link rel="alternate" hreflang="en-au" href="https://tttcare.online/future-care-plan/">
+    <link rel="alternate" hreflang="en" href="https://tttcare.online/future-care-plan/">
+    <link rel="alternate" hreflang="x-default" href="https://tttcare.online/future-care-plan/">
+
+    <!-- SAME FAVICON AS ABOUT US -->
+    <link rel="icon" type="image/png" sizes="32x32"
+          href="{% static 'Logo/favicon.png' %}?v=3">
+
+    <link rel="icon" type="image/png" sizes="192x192"
+          href="{% static 'Logo/favicon.png' %}?v=3">
+
+    <link rel="icon" type="image/png" sizes="512x512"
+          href="{% static 'Logo/favicon.png' %}?v=3">
+
+    <link rel="shortcut icon"
+          href="{% static 'Logo/favicon.png' %}?v=3">
+
+    <link rel="apple-touch-icon"
+          href="{% static 'Logo/favicon.png' %}?v=3">
+
+    <!-- OPEN GRAPH -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TTT CARE">
+    <meta property="og:title" content="Future Care Plan | TTT CARE">
+    <meta property="og:description" content="Explore a better approach to health, wellness, career growth, financial security and personal development.">
+    <meta property="og:url" content="https://tttcare.online/future-care-plan/">
+    <meta property="og:locale" content="en_AU">
+
+    <!-- TWITTER -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Future Care Plan | TTT CARE">
+    <meta name="twitter:description" content="Plan a healthier, happier and more balanced future with TTT CARE.">
+
+    <!-- STRUCTURED DATA -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Future Care Plan",
+      "headline": "My Future Care Plan",
+      "description": "A practical future care plan covering health and wellness, career development, financial security and personal growth.",
+      "url": "https://tttcare.online/future-care-plan/",
+      "inLanguage": "en-AU",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "TTT CARE",
+        "url": "https://tttcare.online/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TTT CARE",
+        "url": "https://tttcare.online/"
+      }
+    }
+    </script>
+
+    <!-- DESIGN -->
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
-            color: #333;
-            margin: 0;
-            padding: 20px;
+            background: linear-gradient(135deg, #eaf7f5, #f4f7fb, #edf3fa);
+            color: #263746;
+            line-height: 1.7;
+            min-height: 100vh;
+            padding: 35px 18px;
         }
+
         .container {
-            max-width: 800px;
+            max-width: 1050px;
             margin: 0 auto;
             background: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 55px rgba(18, 70, 75, 0.12);
         }
-        h1 {
+
+        /* HERO */
+
+        .hero {
+            position: relative;
             text-align: center;
-            color: #2c3e50;
-            margin-bottom: 30px;
+            padding: 65px 25px 55px;
+            color: #ffffff;
+            background: linear-gradient(135deg, #075b56, #087f70, #18a58d);
+            overflow: hidden;
         }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::before {
+            width: 300px;
+            height: 300px;
+            top: -170px;
+            left: -80px;
+        }
+
+        .hero::after {
+            width: 350px;
+            height: 350px;
+            bottom: -240px;
+            right: -70px;
+        }
+
+        .brand {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            padding: 7px 19px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(30px, 5vw, 46px);
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            position: relative;
+            z-index: 1;
+            max-width: 680px;
+            margin: 0 auto;
+            color: #e4fffa;
+            font-size: 16px;
+        }
+
+        .hero-highlight {
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            margin-top: 25px;
+            padding: 11px 23px;
+            background: rgba(255,255,255,0.15);
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        /* CONTENT */
+
+        .content {
+            padding: 45px 50px;
+        }
+
+        .intro {
+            text-align: center;
+            max-width: 790px;
+            margin: 0 auto 38px;
+        }
+
+        .intro h2 {
+            color: #087f70;
+            font-size: 27px;
+            margin-bottom: 14px;
+        }
+
+        .intro p {
+            color: #61717d;
+            font-size: 15px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .section-heading h2 {
+            font-size: 25px;
+            color: #203b4a;
+            margin-bottom: 8px;
+        }
+
+        .section-heading p {
+            color: #71808b;
+            font-size: 14px;
+        }
+
+        /* CARE CARDS */
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
         .section {
-            margin-bottom: 25px;
-            padding: 20px;
-            border-left: 5px solid #3498db;
-            background-color: #f9fbfb;
-            border-radius: 4px;
+            position: relative;
+            padding: 27px;
+            border-radius: 15px;
+            background: #ffffff;
+            border: 1px solid #e9eff0;
+            border-top: 5px solid var(--accent);
+            box-shadow: 0 6px 22px rgba(32, 59, 74, 0.06);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .section h2 {
-            margin-top: 0;
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 13px 30px rgba(32, 59, 74, 0.11);
+        }
+
+        .section-icon {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 14px;
+            background: var(--soft);
+            color: var(--accent);
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .section h3 {
+            color: var(--accent);
             font-size: 20px;
+            margin-bottom: 15px;
+            line-height: 1.4;
         }
-        ul {
-            margin: 10px 0 0 20px;
+
+        .section ul {
+            list-style: none;
             padding: 0;
         }
-        li {
-            margin-bottom: 8px;
-            line-height: 1.6;
-        }
-        .footer {
-            text-align: center;
-            margin-top: 30px;
-            color: #7f8c8d;
+
+        .section li {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 12px;
+            color: #52616d;
             font-size: 14px;
+            line-height: 1.65;
+        }
+
+        .section li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent);
+            font-weight: 800;
+        }
+
+        /* CLOSING */
+
+        .closing {
+            margin-top: 35px;
+            padding: 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #effaf7, #eaf4fb);
+            border-radius: 16px;
+            border: 1px solid #dcefe9;
+        }
+
+        .closing h2 {
+            color: #087f70;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .closing p {
+            color: #596c78;
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            padding: 24px 20px;
+            text-align: center;
+            background: #f8fbfb;
+            border-top: 1px solid #edf1f2;
+            color: #71808b;
+            font-size: 13px;
+        }
+
+        .footer strong {
+            color: #087f70;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px 10px;
+            }
+
+            .hero {
+                padding: 48px 20px 42px;
+            }
+
+            .hero p {
+                font-size: 14px;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .care-grid {
+                grid-template-columns: 1fr;
+                gap: 17px;
+            }
+
+            .intro h2 {
+                font-size: 23px;
+            }
+
+            .section-heading h2 {
+                font-size: 22px;
+            }
+
+            .section {
+                padding: 23px;
+            }
+
+            .closing {
+                padding: 25px 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="container">
-        <h1>My Future Care Plan</h1>
+    <main class="container">
 
-        <!-- Health & Wellness -->
-        <div class="section" style="border-color: #27ae60;">
-            <h2 style="color: #27ae60;">1. Health & Wellness</h2>
-            <ul>
-                <li>Ensure 7-8 hours of quality sleep every night.</li>
-                <li>Engage in physical exercise or walking for at least 30 minutes daily.</li>
-                <li>Maintain a balanced, nutritious diet and stay hydrated.</li>
-                <li>Undergo a complete health check-up at least once a year.</li>
-            </ul>
+        <!-- HERO SECTION -->
+        <header class="hero">
+
+            <div class="brand">
+                TTT CARE · WELLBEING & FUTURE PLANNING
+            </div>
+
+            <h1>My Future Care Plan</h1>
+
+            <p>
+                A better future begins with thoughtful planning today.
+                Build a healthier lifestyle, strengthen your professional
+                journey, create financial stability and nurture personal growth.
+            </p>
+
+            <div class="hero-highlight">
+                Plan Today · Live Better Tomorrow
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <div class="content">
+
+            <section class="intro">
+
+                <h2>Creating a Better Future, One Step at a Time</h2>
+
+                <p>
+                    A meaningful future is built through consistent habits,
+                    responsible decisions and a balanced approach to life.
+                    A future care plan helps identify important priorities
+                    and turn personal goals into practical daily actions.
+                    By focusing on physical wellbeing, professional
+                    development, financial responsibility and personal
+                    happiness, we can work towards a more secure and
+                    fulfilling future.
+                </p>
+
+            </section>
+
+            <section aria-labelledby="plan-heading">
+
+                <div class="section-heading">
+                    <h2 id="plan-heading">
+                        Four Pillars of My Future Care Plan
+                    </h2>
+
+                    <p>
+                        Simple, meaningful goals to support a balanced and
+                        successful life.
+                    </p>
+                </div>
+
+                <div class="care-grid">
+
+                    <!-- 1. HEALTH & WELLNESS -->
+                    <article class="section"
+                        style="--accent:#20966c; --soft:#e9f8f0;">
+
+                        <div class="section-icon" aria-hidden="true">♥</div>
+
+                        <h3>1. Health & Wellness</h3>
+
+                        <ul>
+                            <li>
+                                Maintain a consistent sleep routine and aim
+                                for 7–8 hours of quality sleep each night.
+                            </li>
+
+                            <li>
+                                Include regular physical activity, exercise
+                                or walking in your daily routine.
+                            </li>
+
+                            <li>
+                                Follow a balanced and nutritious diet and
+                                drink enough water throughout the day.
+                            </li>
+
+                            <li>
+                                Arrange appropriate health check-ups and
+                                seek professional medical advice when needed.
+                            </li>
+
+                            <li>
+                                Develop healthy habits that support long-term
+                                physical wellbeing and everyday independence.
+                            </li>
+                        </ul>
+
+                    </article>
+
+                    <!-- 2. CAREER & PROFESSIONAL GROWTH -->
+                    <article class="section"
+                        style="--accent:#dc852f; --soft:#fff4e8;">
+
+                        <div class="section-icon" aria-hidden="true">✦</div>
+
+                        <h3>2. Career & Professional Growth</h3>
+
+                        <ul>
+                            <li>
+                                Continuously learn new technologies, practical
+                                skills and knowledge to improve professional
+                                capabilities.
+                            </li>
+
+                            <li>
+                                Set clear career objectives and work towards
+                                achieving them through consistent effort.
+                            </li>
+
+                            <li>
+                                Improve communication, teamwork, leadership
+                                and problem-solving abilities.
+                            </li>
+
+                            <li>
+                                Build positive professional relationships
+                                and expand meaningful networking opportunities.
+                            </li>
+
+                            <li>
+                                Maintain a healthy work-life balance while
+                                pursuing professional success.
+                            </li>
+                        </ul>
+
+                    </article>
+
+                    <!-- 3. FINANCIAL SECURITY -->
+                    <article class="section"
+                        style="--accent:#8654ad; --soft:#f4edfa;">
+
+                        <div class="section-icon" aria-hidden="true">$</div>
+
+                        <h3>3. Financial Security</h3>
+
+                        <ul>
+                            <li>
+                                Develop a realistic monthly budget and
+                                monitor income and everyday expenses.
+                            </li>
+
+                            <li>
+                                Build a regular savings habit based on
+                                personal financial circumstances.
+                            </li>
+
+                            <li>
+                                Establish an emergency fund to help prepare
+                                for unexpected expenses.
+                            </li>
+
+                            <li>
+                                Learn about financial planning and understand
+                                investment risks before making decisions.
+                            </li>
+
+                            <li>
+                                Review financial goals regularly and make
+                                responsible long-term financial decisions.
+                            </li>
+                        </ul>
+
+                    </article>
+
+                    <!-- 4. PERSONAL & MENTAL GROWTH -->
+                    <article class="section"
+                        style="--accent:#d65353; --soft:#fff0f0;">
+
+                        <div class="section-icon" aria-hidden="true">✿</div>
+
+                        <h3>4. Personal & Mental Growth</h3>
+
+                        <ul>
+                            <li>
+                                Develop a regular reading habit and remain
+                                curious about new ideas and knowledge.
+                            </li>
+
+                            <li>
+                                Spend meaningful time with family, friends
+                                and the people who matter most.
+                            </li>
+
+                            <li>
+                                Make time for relaxation, hobbies, mindfulness
+                                or meditation to support emotional wellbeing.
+                            </li>
+
+                            <li>
+                                Build self-confidence, patience, resilience
+                                and a positive approach to everyday challenges.
+                            </li>
+
+                            <li>
+                                Contribute positively to society through
+                                kindness, community involvement and
+                                volunteering.
+                            </li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- CLOSING SECTION -->
+            <section class="closing">
+
+                <h2>Your Future Starts with Today's Decisions</h2>
+
+                <p>
+                    A successful future does not happen overnight.
+                    It grows through small, consistent actions and thoughtful
+                    choices. Review your goals, celebrate your progress and
+                    make adjustments whenever life changes. With commitment,
+                    balance and a clear direction, every step can bring you
+                    closer to a healthier and more fulfilling life.
+                </p>
+
+            </section>
+
         </div>
 
-        <!-- Career & Professional Growth -->
-        <div class="section" style="border-color: #e67e22;">
-            <h2 style="color: #e67e22;">2. Career & Professional Growth</h2>
-            <ul>
-                <li>Learn new technologies or skills to enhance workplace competence.</li>
-                <li>Set clear goals and complete tasks efficiently within deadlines.</li>
-                <li>Expand professional networks and communication channels.</li>
-                <li>Maintain a healthy work-life balance to reduce stress.</li>
-            </ul>
-        </div>
+        <!-- FOOTER -->
+        <footer class="footer">
 
-        <!-- Financial Security -->
-        <div class="section" style="border-color: #8e44ad;">
-            <h2 style="color: #8e44ad;">3. Financial Security</h2>
-            <ul>
-                <li>Save a fixed percentage of income on a regular basis.</li>
-                <li>Build and maintain an emergency fund for unexpected expenses.</li>
-                <li>Plan smart investments in profitable sectors.</li>
-                <li>Keep personal expenses in check by following a strict budget.</li>
-            </ul>
-        </div>
+            <p>
+                &copy; 2026 <strong>TTT CARE</strong>.
+                Future Care Plan. All Rights Reserved.
+            </p>
 
-        <!-- Personal & Mental Growth -->
-        <div class="section" style="border-color: #e74c3c;">
-            <h2 style="color: #e74c3c;">4. Personal & Mental Growth</h2>
-            <ul>
-                <li>Cultivate the habit of reading books and acquiring new knowledge.</li>
-                <li>Spend quality time with family and friends.</li>
-                <li>Practice meditation or pursue hobbies to manage mental stress.</li>
-                <li>Contribute positively to society through community or volunteer work.</li>
-            </ul>
-        </div>
+            <p>
+                Building a healthier, happier and more balanced tomorrow.
+            </p>
 
-        <div class="footer">
-            <p>&copy; 2026 Future Care Plan. Wishing you a well-organized and successful life!</p>
-        </div>
-    </div>
+        </footer>
+
+    </main>
 
 </body>
 </html>
+```
