@@ -15,12 +15,23 @@ Including another URLconf
 2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
+from django.http import HttpResponse
 from django.urls import path, include
 from django.views.generic import TemplateView
+
+
+def robots_txt(request):
+    body = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Sitemap: https://tttcare.online/sitemap.xml\n"
+    )
+    return HttpResponse(body, content_type="text/plain; charset=utf-8")
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('home.urls')),
     path("sitemap.xml", TemplateView.as_view(template_name="sitemap.xml", content_type="application/xml")),
-    path("robots.txt", TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
+    path("robots.txt", robots_txt),
 ]
